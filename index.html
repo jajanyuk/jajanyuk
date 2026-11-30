@@ -6,7 +6,7 @@
 <title>JajanYuk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261130-1">
+<link rel="stylesheet" href="style.css?v=20261130-2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 </head>
 <body>
@@ -804,6 +804,24 @@
   </div>
 </div>
 
+<!-- POPUP INFO QRIS: muncul saat user (bukan admin) pertama kali membuka tab QRIS di sesi ini (diatur ui-motion.js) -->
+<div class="jy-modal" id="qrisInfoModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrisInfoTitle" aria-describedby="qrisInfoDesc">
+  <div class="jy-modal-backdrop" data-jy-close></div>
+  <div class="jy-modal-box">
+    <button type="button" class="jy-modal-x" data-jy-close aria-label="Tutup">✕</button>
+    <div class="jy-modal-icon">💳</div>
+    <div class="jy-modal-title" id="qrisInfoTitle">Bayar pakai GoPay?</div>
+    <div class="jy-modal-desc" id="qrisInfoDesc">
+      Jika kamu membayar menggunakan <b>GoPay</b>, setelah bayar harap lakukan salah satu langkah berikut:
+    </div>
+    <ol class="jy-modal-steps">
+      <li><span>1</span><div>Klik tombol <b>“✅ Saya sudah bayar · Konfirmasi Pembayaran”</b>, <i>atau</i></div></li>
+      <li><span>2</span><div>Kirim <b>bukti bayar</b> ke admin / grup WhatsApp.</div></li>
+    </ol>
+    <button type="button" class="jy-cta jy-modal-ok" data-jy-close><span>Mengerti 👍</span></button>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
@@ -813,9 +831,9 @@
 <!-- VERSI DEPLOY: setiap deploy, naikkan angka ?v= pada style.css, script.js, dan ui-motion.js (samakan semuanya).
      Angka versi milik script.js dipakai fitur "update otomatis" untuk mendeteksi versi baru → user yang
      masih membuka versi lama akan melihat banner "Muat ulang" / dimuat ulang otomatis. -->
-<script type="module" src="script.js?v=20261130-1"></script>
+<script type="module" src="script.js?v=20261130-2"></script>
 <!-- Efek scroll (parallax, pinned, horizontal scroll) — terpisah dari logika app, ringan & opsional -->
-<script src="ui-motion.js?v=20261130-1" defer></script>
+<script src="ui-motion.js?v=20261130-2" defer></script>
 
 </body>
 </html>

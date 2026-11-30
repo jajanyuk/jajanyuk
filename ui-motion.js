@@ -339,7 +339,70 @@
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', onReduceChange);
   else if (reduceMQ.addListener) reduceMQ.addListener(onReduceChange);
 
+  /* ============================================================
+     6. POPUP INFO QRIS (GoPay)
+     Muncul saat user biasa pertama kali membuka tab QRIS dalam sesi browser ini
+     (sessionStorage → muncul lagi setelah browser/tab ditutup & dibuka kembali).
+  ============================================================ */
+  var qrisTab = $('#tab-qris');
+  var qrisModal = $('#qrisInfoModal');
+  var QRIS_SEEN_KEY = 'jajanyuk_qris_info_seen';
+  var qrisShownThisLoad = false;
+  var lastFocus = null;
+  var closeT = 0;
+
+  function qrisSeen() {
+    if (qrisShownThisLoad) return true;
+    try { return sessionStorage.getItem(QRIS_SEEN_KEY) === '1'; } catch (e) { return false; }
+  }
+  function isAdmin() {
+    var b = $('#adminBadge');
+    return !!b && b.classList.contains('is-admin');
+  }
+
+  function openQrisInfo() {
+    if (!qrisModal || qrisSeen() || isAdmin()) return;
+    qrisShownThisLoad = true;
+    try { sessionStorage.setItem(QRIS_SEEN_KEY, '1'); } catch (e) {}
+    clearTimeout(closeT);
+    lastFocus = doc.activeElement;
+    qrisModal.hidden = false;
+    // Paksa layout dulu supaya transisi zoom-in benar-benar berjalan dari keadaan awal
+    void qrisModal.offsetWidth;
+    qrisModal.classList.add('is-open');
+    var ok = $('.jy-modal-ok', qrisModal);
+    if (ok) setTimeout(function () { ok.focus({ preventScroll: true }); }, 60);
+  }
+
+  function closeQrisInfo() {
+    if (!qrisModal || qrisModal.hidden || !qrisModal.classList.contains('is-open')) return;
+    qrisModal.classList.remove('is-open');
+    // Sembunyikan setelah animasi zoom-out selesai
+    closeT = setTimeout(function () { qrisModal.hidden = true; }, 240);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  if (qrisModal) {
+    qrisModal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-jy-close]')) closeQrisInfo();
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !qrisModal.hidden) closeQrisInfo();
+    });
+  }
+
+  function checkQrisTab() {
+    if (qrisTab && qrisTab.classList.contains('active')) {
+      // jeda singkat agar animasi pindah tab selesai dulu
+      setTimeout(function () { if (qrisTab.classList.contains('active')) openQrisInfo(); }, 280);
+    }
+  }
+  if (qrisTab && 'MutationObserver' in window) {
+    new MutationObserver(checkQrisTab).observe(qrisTab, { attributes: true, attributeFilter: ['class'] });
+  }
+
   root.classList.toggle('jy-motion', !reduced);
+  checkQrisTab(); // bila aplikasi langsung terbuka di tab QRIS
   buildRail();
   observeReveal();
   relayout();
