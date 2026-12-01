@@ -218,7 +218,14 @@
       var t = $(s.dataset.jyScroll);
       if (!t) return;
       var y = t.getBoundingClientRect().top + window.pageYOffset - headerH - 8;
-      window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
+      var top = Math.max(0, y), startY = window.pageYOffset;
+      window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
+      // Beberapa in-app browser (mis. WhatsApp) mengabaikan smooth scroll → lompat langsung bila halaman tidak bergerak
+      if (!reduced && Math.abs(top - startY) > 2) {
+        setTimeout(function () {
+          if (Math.abs(window.pageYOffset - startY) < 2) window.scrollTo(0, top);
+        }, 400);
+      }
     }
   });
 
@@ -248,6 +255,8 @@
     var cards = grid.querySelectorAll('.product-card:not([data-jy-seen])');
     for (var i = 0; i < cards.length; i++) {
       cards[i].setAttribute('data-jy-seen', '');
+      // Kartu yang sudah terlihat (atau tab lain aktif) tampil langsung tanpa animasi
+      if (!berandaActive() || cards[i].getBoundingClientRect().top < vh) continue;
       cards[i].dataset.jyDelay = (i % 4) * 60; // stagger per baris
       revealIO.observe(cards[i]);
     }

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JajanYuk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261130-2">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261201-2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 </head>
 <body>
@@ -78,12 +78,11 @@
           <span style="--x:58%;--y:82%;--r:-6deg">🍜</span>
         </div>
         <div class="jy-hero-content">
-          <div class="jy-hero-badge">🍽️ Katalog Menu</div>
           <h2 class="jy-hero-title">Jajan enak,<br><em>tinggal pilih.</em></h2>
           <p class="jy-hero-sub">Lihat semua menu yang tersedia, lengkap dengan harga &amp; deskripsi</p>
           <div class="jy-hero-actions">
-            <button type="button" class="jy-cta" onclick="switchTab('utb')"><span>🧃 Pesan di UTB</span></button>
-            <button type="button" class="jy-cta-ghost" data-jy-scroll="#jyMenuSection">Lihat Menu ↓</button>
+            <button type="button" class="btn btn-primary" style="width:auto" onclick="switchTab('utb')">🧃 Pesan di UTB</button>
+            <button type="button" class="btn btn-ghost" data-jy-scroll="#jyMenuSection">Lihat Menu ↓</button>
           </div>
           <button type="button" class="jy-hero-link" data-jy-scroll="#jyHowTo">Belum tahu cara pesan? Lihat panduannya →</button>
         </div>
@@ -108,7 +107,7 @@
       <div class="card" id="productFormCard" style="display:none">
         <div class="section-title" id="productFormTitle">➕ Tambah Produk Baru</div>
 
-        <div class="product-form-upload" id="productImageDropzone" onclick="document.getElementById('productImageInput').click()">
+        <div class="product-form-upload" id="productImageDropzone" role="button" tabindex="0" aria-label="Upload gambar produk" onclick="document.getElementById('productImageInput').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
           <div class="upload-icon">📷</div>
           <div class="upload-text">Ketuk untuk upload gambar produk</div>
         </div>
@@ -171,7 +170,7 @@
               <li class="jy-step"><div class="jy-step-num">02</div><div class="jy-step-icon">☑️</div><div class="jy-step-title">Pilih item</div><div class="jy-step-text">Centang menu yang mau dibeli. Item terkunci untukmu selama 5 menit.</div></li>
               <li class="jy-step"><div class="jy-step-num">03</div><div class="jy-step-icon">✅</div><div class="jy-step-title">Klik “Order”</div><div class="jy-step-text">Tekan tombol Order di bawah layar agar pesanan masuk ke admin.</div></li>
               <li class="jy-step"><div class="jy-step-num">04</div><div class="jy-step-icon">📲</div><div class="jy-step-title">Bayar via QRIS</div><div class="jy-step-text">Buka tab QRIS, scan, lalu kirim bukti bayar ke grup WhatsApp.</div></li>
-              <li class="jy-step jy-step-cta"><div class="jy-step-num">05</div><div class="jy-step-icon">📦</div><div class="jy-step-title">Pantau pesanan</div><div class="jy-step-text">Cek status pembayaran di tab Pesananku.</div><button type="button" class="jy-cta" onclick="switchTab('utb')"><span>Mulai Pesan →</span></button></li>
+              <li class="jy-step jy-step-cta"><div class="jy-step-num">05</div><div class="jy-step-icon">📦</div><div class="jy-step-title">Pantau pesanan</div><div class="jy-step-text">Cek status pembayaran di tab Pesananku.</div><button type="button" class="btn btn-primary" onclick="switchTab('utb')">Mulai Pesan →</button></li>
             </ol>
           </div>
         </div>
@@ -484,10 +483,10 @@
         </div>
       </div>
       <!-- FITUR BARU: REKAP PER ITEM -->
-      <div class="card" style="margin-bottom:14px; background:linear-gradient(135deg, #F5F3FF, #EDE9FE); border-color:#DDD6FE;">
-        <div class="section-title" style="margin-bottom:10px; color:#5B21B6;">📦 Rekap Berdasarkan Item</div>
-        <div style="font-size:11px; color:#7C3AED; margin-bottom:8px;">Pilih menu untuk melihat siapa saja yang memesannya di periode ini:</div>
-        <select class="form-select" id="tagihanItemSelect" onchange="showRekapItem()" style="border-color:#C4B5FD; font-weight:600; color:#4C1D95;">
+      <div class="card" style="margin-bottom:14px; background:var(--purple-light);">
+        <div class="section-title" style="margin-bottom:10px;">📦 Rekap Berdasarkan Item</div>
+        <div style="font-size:11px; color:var(--text2); margin-bottom:8px;">Pilih menu untuk melihat siapa saja yang memesannya di periode ini:</div>
+        <select class="form-select" id="tagihanItemSelect" onchange="showRekapItem()" style="font-weight:600;">
           <option value="">-- Pilih Item --</option>
         </select>
         <div id="tagihanItemPreview" style="display:none; margin-top:12px"></div>
@@ -641,7 +640,7 @@
       <input type="file" id="qrisFileInput" accept="image/*" style="display:none" onchange="handleQrisUpload(event)">
 
       <div id="qrisDisplay">
-        <div class="qris-frame" id="qrisFrame" onclick="openQrisFullscreen()" style="border-radius:var(--radius);overflow:hidden;cursor:pointer;border:1px solid var(--border)">
+        <div class="qris-frame" id="qrisFrame" role="button" tabindex="0" aria-label="Perbesar QRIS" onclick="openQrisFullscreen()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" style="border-radius:var(--radius);overflow:hidden;cursor:pointer;border:1px solid var(--border)">
           <img id="qrisImg" src="" alt="QRIS" style="width:100%;display:block">
           <div class="qris-tap-hint">👆 Ketuk untuk perbesar</div>
         </div>
@@ -723,7 +722,7 @@
   <div id="qrisOverlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:9999;flex-direction:column;align-items:center;justify-content:center;padding:20px">
     <div style="width:100%;max-width:480px;text-align:center">
       <div style="color:white;font-size:14px;font-weight:700;margin-bottom:8px;opacity:0.7">Scan QRIS untuk Bayar</div>
-      <div id="qrisOverlayNominal" style="color:white;font-size:22px;font-weight:800;margin-bottom:16px;font-family:'DM Mono',monospace"></div>
+      <div id="qrisOverlayNominal" style="color:white;font-size:22px;font-weight:800;margin-bottom:16px"></div>
       <div style="background:white;border-radius:16px;padding:16px;display:inline-block;width:100%;max-width:320px">
         <img id="qrisImgFull" src="" alt="QRIS" style="width:100%;border-radius:8px;display:block">
         <div style="margin-top:10px;font-size:12px;color:#888;font-weight:600">Powered by JajanYuk 🍜</div>
@@ -818,7 +817,7 @@
       <li><span>1</span><div>Klik tombol <b>“✅ Saya sudah bayar · Konfirmasi Pembayaran”</b>, <i>atau</i></div></li>
       <li><span>2</span><div>Kirim <b>bukti bayar</b> ke admin / grup WhatsApp.</div></li>
     </ol>
-    <button type="button" class="jy-cta jy-modal-ok" data-jy-close><span>Mengerti 👍</span></button>
+    <button type="button" class="btn btn-primary jy-modal-ok" data-jy-close>Mengerti 👍</button>
   </div>
 </div>
 
@@ -831,9 +830,9 @@
 <!-- VERSI DEPLOY: setiap deploy, naikkan angka ?v= pada style.css, script.js, dan ui-motion.js (samakan semuanya).
      Angka versi milik script.js dipakai fitur "update otomatis" untuk mendeteksi versi baru → user yang
      masih membuka versi lama akan melihat banner "Muat ulang" / dimuat ulang otomatis. -->
-<script type="module" src="script.js?v=20261130-2"></script>
+<script type="module" src="script.js?v=20261201-2"></script>
 <!-- Efek scroll (parallax, pinned, horizontal scroll) — terpisah dari logika app, ringan & opsional -->
-<script src="ui-motion.js?v=20261130-2" defer></script>
+<script src="ui-motion.js?v=20261201-2" defer></script>
 
 </body>
 </html>
