@@ -1791,3 +1791,15 @@ body.dark-mode .jy-modal-box { box-shadow: 0 24px 60px rgba(0,0,0,.6); border: 1
   content: ""; position: absolute; left: 50%; top: 50%;
   width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
 }
+
+/* Iconify (Fluent Color) — default sizing matches previous emoji height */
+.nav-icon, .btn-icon, .section-icon, .filter-icon {
+  width: 18px; height: 18px; display: inline-block;
+}
+.nav-icon > i, .btn-icon > i, .section-icon > i, .filter-icon > i {
+  font-size: 18px; width: 1em; height: 1em;
+  display: block;
+}
+.nav-icon > i, .btn-icon > i, .section-icon > i, .filter-icon > i {
+  color: currentColor;
+}

@@ -6,6 +6,7 @@
 <title>JajanYuk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
 <link rel="stylesheet" href="style.css?v=20261201-2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 </head>
@@ -13,7 +14,7 @@
 
 <!-- Loading Overlay -->
 <div id="loadingOverlay">
-  <div class="load-icon">🕡</div>
+  <div class="load-icon"><i class="fi fi-r-clock"></i></div>
   <div class="load-text">Menghubungkan...</div>
 </div>
 
@@ -34,26 +35,26 @@
      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
         <div style="display:flex;align-items:center;gap:6px">
           
-          <button id="themeToggle" onclick="toggleTheme()" style="background: rgba(255,255,255,0.3); border: none; font-size: 14px; cursor: pointer; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.3s;" title="Dark mode">🌙</button>
+          <button id="themeToggle" onclick="toggleTheme()" style="background: rgba(255,255,255,0.3); border: none; font-size: 14px; cursor: pointer; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.3s;" title="Dark mode"><i class="fi fi-moon-stars"></i></button>
           
           <div class="header-date" id="headerDate"></div>
-          <button class="admin-badge is-user" id="adminBadge" onclick="openAdminModal()" title="Login Admin">👤 User</button>
+          <button class="admin-badge is-user" id="adminBadge" onclick="openAdminModal()" title="Login Admin"><i class="fi fi-r-user"></i> User</button>
         </div>
-        <div class="sync-badge sync-loading" id="syncBadge">⏳ Connecting...</div>
+        <div class="sync-badge sync-loading" id="syncBadge"><i class="fi fi-r-clock"></i> Connecting...</div>
       </div>
     </div>
     <div class="nav">
-      <button class="nav-btn" id="navBeranda" onclick="switchTab('beranda')"><span class="nav-icon">🏠</span>Beranda</button>
-      <button class="nav-btn active" id="navUtb" onclick="switchTab('utb')"><span class="nav-icon">🧃</span>UTB</button>
-      <button class="nav-btn" id="navMyOrders" onclick="switchTab('myorders')"><span class="nav-icon">📦</span>Pesananku</button>
-      <button class="nav-btn" id="navQris" onclick="switchTab('qris')"><span class="nav-icon">📲</span>QRIS</button>
-      <button class="nav-btn locked" id="navAntrian" onclick="switchTab('antrian')"><span class="nav-icon">🗒️</span>Antrian</button>
-      <button class="nav-btn locked" id="navPesanan" onclick="switchTab('pesanan')"><span class="nav-icon">📋</span>Pesanan</button>
-      <button class="nav-btn locked" id="navDeposit" onclick="switchTab('deposit')"><span class="nav-icon">💰</span>Deposit</button>
-      <button class="nav-btn locked" id="navRingkasan" onclick="switchTab('ringkasan')"><span class="nav-icon">📊</span>Ringkasan</button>
-      <button class="nav-btn locked" id="navTagihan" onclick="switchTab('tagihan')"><span class="nav-icon">🧾</span>Tagihan</button>
-      <button class="nav-btn locked" id="navRekapUtb" onclick="switchTab('rekaputb')"><span class="nav-icon">🗂️</span>Rekap UTB</button>
-<button class="nav-btn locked" id="navInvoice" onclick="switchTab('invoice')"><span class="nav-icon">📄</span>Invoice</button>
+      <button class="nav-btn" id="navBeranda" onclick="switchTab('beranda')"><span class="nav-icon"><i class="fi fi-r-home"></i></span>Beranda</button>
+      <button class="nav-btn active" id="navUtb" onclick="switchTab('utb')"><span class="nav-icon"><i class="fi fi-r-cup-soda"></i></span>UTB</button>
+      <button class="nav-btn" id="navMyOrders" onclick="switchTab('myorders')"><span class="nav-icon"><i class="fi fi-r-package"></i></span>Pesananku</button>
+      <button class="nav-btn" id="navQris" onclick="switchTab('qris')"><span class="nav-icon"><i class="fi fi-r-smartphone"></i></span>QRIS</button>
+      <button class="nav-btn locked" id="navAntrian" onclick="switchTab('antrian')"><span class="nav-icon"><i class="fi fi-r-edit-2"></i></span>Antrian</button>
+      <button class="nav-btn locked" id="navPesanan" onclick="switchTab('pesanan')"><span class="nav-icon"><i class="fi fi-r-dots-horizontal"></i></span>Pesanan</button>
+      <button class="nav-btn locked" id="navDeposit" onclick="switchTab('deposit')"><span class="nav-icon"><i class="fi fi-r-wallet"></i></span>Deposit</button>
+      <button class="nav-btn locked" id="navRingkasan" onclick="switchTab('ringkasan')"><span class="nav-icon"><i class="fi fi-r-bar-chart-3"></i></span>Ringkasan</button>
+      <button class="nav-btn locked" id="navTagihan" onclick="switchTab('tagihan')"><span class="nav-icon"><i class="fi fi-r-receipt"></i></span>Tagihan</button>
+      <button class="nav-btn locked" id="navRekapUtb" onclick="switchTab('rekaputb')"><span class="nav-icon"><i class="fi fi-r-folder"></i></span>Rekap UTB</button>
+<button class="nav-btn locked" id="navInvoice" onclick="switchTab('invoice')"><span class="nav-icon"><i class="fi fi-r-file-text"></i></span>Invoice</button>
     </div>
   </div>
 
@@ -81,7 +82,7 @@
           <h2 class="jy-hero-title">Jajan enak,<br><em>tinggal pilih.</em></h2>
           <p class="jy-hero-sub">Lihat semua menu yang tersedia, lengkap dengan harga &amp; deskripsi</p>
           <div class="jy-hero-actions">
-            <button type="button" class="btn btn-primary" style="width:auto" onclick="switchTab('utb')">🧃 Pesan di UTB</button>
+            <button type="button" class="btn btn-primary" style="width:auto" onclick="switchTab('utb')"><i class="fi fi-r-cup-soda btn-icon"></i> Pesan di UTB</button>
             <button type="button" class="btn btn-ghost" data-jy-scroll="#jyMenuSection">Lihat Menu ↓</button>
           </div>
           <button type="button" class="jy-hero-link" data-jy-scroll="#jyHowTo">Belum tahu cara pesan? Lihat panduannya →</button>
@@ -91,7 +92,7 @@
       <!-- HORIZONTAL SCROLL: menu pilihan (diisi otomatis dari katalog oleh ui-motion.js) -->
       <section class="jy-rail-section" id="jyRailSection" hidden aria-label="Menu pilihan">
         <div class="jy-rail-head">
-          <div class="section-title" style="margin-bottom:0">⭐ Menu Pilihan</div>
+          <div class="section-title" style="margin-bottom:0"><i class="fi fi-r-star section-icon"></i> Menu Pilihan</div>
           <div class="jy-rail-nav">
             <button type="button" class="jy-rail-btn" data-jy-rail="-1" aria-label="Geser ke kiri">‹</button>
             <button type="button" class="jy-rail-btn" data-jy-rail="1" aria-label="Geser ke kanan">›</button>
@@ -101,14 +102,14 @@
       </section>
 
       <!-- Tombol tambah produk khusus admin -->
-      <button class="btn btn-primary" id="btnOpenProductForm" onclick="openProductForm()" style="display:none;margin-bottom:12px">➕ Tambah Produk Baru</button>
+      <button class="btn btn-primary" id="btnOpenProductForm" onclick="openProductForm()" style="display:none;margin-bottom:12px"><i class="fi fi-r-plus btn-icon"></i> Tambah Produk Baru</button>
 
       <!-- Form tambah/edit produk (khusus admin) -->
       <div class="card" id="productFormCard" style="display:none">
-        <div class="section-title" id="productFormTitle">➕ Tambah Produk Baru</div>
+        <div class="section-title" id="productFormTitle"><i class="fi fi-r-plus section-icon"></i> Tambah Produk Baru</div>
 
         <div class="product-form-upload" id="productImageDropzone" role="button" tabindex="0" aria-label="Upload gambar produk" onclick="document.getElementById('productImageInput').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
-          <div class="upload-icon">📷</div>
+          <div class="upload-icon"><i class="fi fi-r-camera"></i></div>
           <div class="upload-text">Ketuk untuk upload gambar produk</div>
         </div>
         <input type="file" id="productImageInput" accept="image/*" style="display:none" onchange="handleProductImageUpload(event)">
@@ -138,13 +139,13 @@
 
         <div style="display:flex;gap:8px">
           <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="closeProductForm()">Batal</button>
-          <button class="btn btn-primary" style="flex:1;justify-content:center" id="btnSaveProduct" onclick="saveProduct()">💾 Simpan Produk</button>
+          <button class="btn btn-primary" style="flex:1;justify-content:center" id="btnSaveProduct" onclick="saveProduct()"><i class="fi fi-r-floppy-disc btn-icon"></i> Simpan Produk</button>
         </div>
       </div>
 
       <!-- PINNED: judul menempel di bawah header selama daftar menu di-scroll -->
       <div class="jy-sticky-title" id="jyMenuSection">
-        <div class="section-title" style="margin-bottom:0">🧾 Semua Menu <span id="productCount">0 item</span></div>
+        <div class="section-title" style="margin-bottom:0"><i class="fi fi-r-receipt section-icon"></i> Semua Menu <span id="productCount">0 item</span></div>
         <button type="button" class="jy-top-btn" data-jy-scroll="#jyHero" aria-label="Kembali ke atas">↑</button>
       </div>
       <div id="productSortHint" style="display:none;font-size:11px;color:var(--text3);margin-bottom:10px">🔀 Tahan ikon <b>⠿</b> pada kartu lalu geser untuk mengatur urutan</div>
@@ -160,17 +161,17 @@
       <section class="jy-pin" id="jyHowTo" aria-label="Cara pesan">
         <div class="jy-pin-sticky">
           <div class="jy-pin-head">
-            <div class="section-title" style="margin-bottom:0">🛵 Cara Pesan</div>
+            <div class="section-title" style="margin-bottom:0"><i class="fi fi-r-truck section-icon"></i> Cara Pesan</div>
             <div class="jy-pin-count"><b id="jyPinNow">1</b>/<span id="jyPinTotal">5</span></div>
           </div>
           <div class="jy-pin-progress" aria-hidden="true"><span id="jyPinBar"></span></div>
           <div class="jy-pin-viewport">
             <ol class="jy-pin-track" id="jyPinTrack">
-              <li class="jy-step"><div class="jy-step-num">01</div><div class="jy-step-icon">🧃</div><div class="jy-step-title">Buka tab UTB</div><div class="jy-step-text">Masukkan nama kamu supaya pesanan tercatat atas namamu.</div></li>
-              <li class="jy-step"><div class="jy-step-num">02</div><div class="jy-step-icon">☑️</div><div class="jy-step-title">Pilih item</div><div class="jy-step-text">Centang menu yang mau dibeli. Item terkunci untukmu selama 5 menit.</div></li>
-              <li class="jy-step"><div class="jy-step-num">03</div><div class="jy-step-icon">✅</div><div class="jy-step-title">Klik “Order”</div><div class="jy-step-text">Tekan tombol Order di bawah layar agar pesanan masuk ke admin.</div></li>
-              <li class="jy-step"><div class="jy-step-num">04</div><div class="jy-step-icon">📲</div><div class="jy-step-title">Bayar via QRIS</div><div class="jy-step-text">Buka tab QRIS, scan, lalu kirim bukti bayar ke grup WhatsApp.</div></li>
-              <li class="jy-step jy-step-cta"><div class="jy-step-num">05</div><div class="jy-step-icon">📦</div><div class="jy-step-title">Pantau pesanan</div><div class="jy-step-text">Cek status pembayaran di tab Pesananku.</div><button type="button" class="btn btn-primary" onclick="switchTab('utb')">Mulai Pesan →</button></li>
+              <li class="jy-step"><div class="jy-step-num">01</div><div class="jy-step-icon"><i class="fi fi-r-cup-soda"></i></div><div class="jy-step-title">Buka tab UTB</div><div class="jy-step-text">Masukkan nama kamu supaya pesanan tercatat atas namamu.</div></li>
+              <li class="jy-step"><div class="jy-step-num">02</div><div class="jy-step-icon"><i class="fi fi-r-check"></i></div><div class="jy-step-title">Pilih item</div><div class="jy-step-text">Centang menu yang mau dibeli. Item terkunci untukmu selama 5 menit.</div></li>
+              <li class="jy-step"><div class="jy-step-num">03</div><div class="jy-step-icon"><i class="fi fi-r-check"></i></div><div class="jy-step-title">Klik “Order”</div><div class="jy-step-text">Tekan tombol Order di bawah layar agar pesanan masuk ke admin.</div></li>
+              <li class="jy-step"><div class="jy-step-num">04</div><div class="jy-step-icon"><i class="fi fi-r-smartphone"></i></div><div class="jy-step-title">Bayar via QRIS</div><div class="jy-step-text">Buka tab QRIS, scan, lalu kirim bukti bayar ke grup WhatsApp.</div></li>
+              <li class="jy-step jy-step-cta"><div class="jy-step-num">05</div><div class="jy-step-icon"><i class="fi fi-r-package"></i></div><div class="jy-step-title">Pantau pesanan</div><div class="jy-step-text">Cek status pembayaran di tab Pesananku.</div><button type="button" class="btn btn-primary" onclick="switchTab('utb')">Mulai Pesan →</button></li>
             </ol>
           </div>
         </div>
@@ -183,17 +184,17 @@
       <!-- Input Card -->
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-          <div class="section-title" style="margin-bottom:0">🗒️ Input Antrian</div>
+          <div class="section-title" style="margin-bottom:0"><i class="fi fi-r-edit-2 section-icon"></i> Input Antrian</div>
           <div style="display:flex;gap:6px">
-            <button class="btn btn-sm btn-ghost" id="btnAntrianManual" onclick="setAntrianMode('manual')" style="font-size:12px;padding:6px 10px;background:var(--brand);color:white;border-color:var(--brand)">✏️ Manual</button>
-            <button class="btn btn-sm btn-ghost" id="btnAntrianBulk"   onclick="setAntrianMode('bulk')"   style="font-size:12px;padding:6px 10px">📋 Bulk</button>
+            <button class="btn btn-sm btn-ghost" id="btnAntrianManual" onclick="setAntrianMode('manual')" style="font-size:12px;padding:6px 10px;background:var(--brand);color:white;border-color:var(--brand)"><i class="fi fi-r-pen btn-icon"></i> Manual</button>
+            <button class="btn btn-sm btn-ghost" id="btnAntrianBulk"   onclick="setAntrianMode('bulk')"   style="font-size:12px;padding:6px 10px"><i class="fi fi-r-dots-horizontal btn-icon"></i> Bulk</button>
           </div>
         </div>
 
         <!-- Manual -->
         <div id="antrianFormManual">
           <div class="form-group">
-            <label class="form-label">📅 Tanggal Item</label>
+            <label class="form-label"><i class="fi fi-r-calendar filter-icon"></i> Tanggal Item</label>
             <input type="date" class="form-input" id="antrianItemDate" style="padding:8px 10px;font-size:13px">
             <div style="font-size:11px;color:var(--text3);margin-top:4px">Boleh dimajukan atau di-backdate, default hari ini</div>
           </div>
@@ -217,13 +218,13 @@
               <input type="text" class="form-input note-input" id="antrianNote" placeholder="cth: pedas, tanpa bawang">
             </div>
           </div>
-          <button class="btn btn-primary" id="btnAddAntrian" onclick="addAntrian()">➕ Tambah ke Antrian</button>
+          <button class="btn btn-primary" id="btnAddAntrian" onclick="addAntrian()"><i class="fi fi-r-plus btn-icon"></i> Tambah ke Antrian</button>
         </div>
 
         <!-- Bulk -->
         <div id="antrianFormBulk" style="display:none">
           <div class="form-group">
-            <label class="form-label">📅 Tanggal Item</label>
+            <label class="form-label"><i class="fi fi-r-calendar filter-icon"></i> Tanggal Item</label>
             <input type="date" class="form-input" id="antrianBulkDate" style="padding:8px 10px;font-size:13px">
             <div style="font-size:11px;color:var(--text3);margin-top:4px">Boleh dimajukan atau di-backdate, default hari ini</div>
           </div>
@@ -234,21 +235,21 @@
           </div>
           <div id="antrianBulkPreview" style="display:none;margin-bottom:12px"></div>
           <div style="display:flex;gap:8px">
-            <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" onclick="previewAntrianBulk()">👁 Preview</button>
-            <button class="btn btn-primary" style="flex:1;justify-content:center" id="btnSubmitAntrianBulk" onclick="submitAntrianBulk()">📥 Masukkan Semua</button>
+            <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" onclick="previewAntrianBulk()"><i class="fi fi-r-eye btn-icon"></i> Preview</button>
+            <button class="btn btn-primary" style="flex:1;justify-content:center" id="btnSubmitAntrianBulk" onclick="submitAntrianBulk()"><i class="fi fi-r-cloud-download btn-icon"></i> Masukkan Semua</button>
           </div>
         </div>
       </div>
 
       <!-- Daftar Antrian -->
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <div class="section-title" style="margin-bottom:0">⏳ Menunggu Pembeli <span id="antrianCount" style="font-size:13px;font-weight:500;color:var(--text2)">0 item</span></div>
-        <button class="btn btn-sm btn-ghost" id="btnClearAntrian" onclick="clearSentAntrian()" style="font-size:11px;display:none">🧹 Bersihkan Terkirim</button>
+        <div class="section-title" style="margin-bottom:0"><i class="fi fi-r-clock section-icon"></i> Menunggu Pembeli <span id="antrianCount" style="font-size:13px;font-weight:500;color:var(--text2)">0 item</span></div>
+        <button class="btn btn-sm btn-ghost" id="btnClearAntrian" onclick="clearSentAntrian()" style="font-size:11px;display:none"><i class="fi fi-r-trash btn-icon"></i> Bersihkan Terkirim</button>
       </div>
       <!-- Filter Tanggal Antrian -->
       <div class="filter-section">
-        <div class="filter-section-title">
-          📅 Filter Tanggal
+        <div class="filter-section-title"><i class="fi fi-r-filter filter-icon"></i> 
+          <i class="fi fi-r-calendar filter-icon"></i> Filter Tanggal
           <span class="active-filter-badge" id="antrianFilterBadge" style="display:none">Difilter</span>
         </div>
         <div class="date-shortcut-row">
@@ -256,7 +257,7 @@
           <button class="date-shortcut" id="antrianShortcutYesterday" onclick="setAntrianDateFilter('yesterday',this)">Kemarin</button>
           <button class="date-shortcut" id="antrianShortcutWeek" onclick="setAntrianDateFilter('week',this)">7 Hari</button>
           <button class="date-shortcut" id="antrianShortcutAll" onclick="setAntrianDateFilter('all',this)">Semua</button>
-          <button class="date-shortcut" id="antrianShortcutCustom" onclick="setAntrianDateFilter('custom',this)">📅 Pilih</button>
+          <button class="date-shortcut" id="antrianShortcutCustom" onclick="setAntrianDateFilter('custom',this)"><i class="fi fi-r-calendar filter-icon"></i> Pilih</button>
         </div>
         <div id="antrianCustomDateWrap" style="display:none">
           <div class="date-filter-bar">
@@ -274,7 +275,7 @@
     <div class="tab-panel" id="tab-pesanan">
       <!-- DELETE BY DATE CARD -->
       <div class="delete-date-card" id="deleteDateCard">
-	  <div class="section-title" style="margin-bottom:8px;color:var(--red)">🗑️ Hapus Pesanan Berdasarkan Tanggal</div>
+	  <div class="section-title" style="margin-bottom:8px;color:var(--red)"><i class="fi fi-r-trash filter-icon"></i> Hapus Pesanan Berdasarkan Tanggal</div>
 	  <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Hapus semua pesanan dalam rentang tanggal tertentu. Aksi ini tidak bisa dibatalkan!</div>
 	  
 	  <!-- Input tanggal dalam 2 kolom -->
@@ -290,24 +291,24 @@
 	  </div>
 	  
 	  <!-- Tombol Hapus di baris terpisah dengan lebar penuh -->
-	  <button class="btn btn-danger" id="btnDeleteByDate" onclick="deleteOrdersByDate()" style="padding:10px 14px;font-size:13px;width:100%;margin-top:4px">🗑️ Hapus Pesanan</button>
+	  <button class="btn btn-danger" id="btnDeleteByDate" onclick="deleteOrdersByDate()" style="padding:10px 14px;font-size:13px;width:100%;margin-top:4px"><i class="fi fi-r-trash filter-icon"></i> Hapus Pesanan</button>
 	  
 	  <div style="font-size:11px;color:var(--text3);margin-top:8px" id="deleteDateInfo">Masukkan rentang tanggal untuk menghapus pesanan</div>
 	</div>
 
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-          <div class="section-title" style="margin-bottom:0">➕ Tambah Pesanan</div>
+          <div class="section-title" style="margin-bottom:0"><i class="fi fi-r-plus btn-icon"></i> Tambah Pesanan</div>
           <div style="display:flex;gap:6px">
-            <button class="btn btn-sm btn-ghost" id="btnModeManual" onclick="setInputMode('manual')" style="font-size:12px;padding:6px 10px;background:var(--brand);color:white;border-color:var(--brand)">✏️ Manual</button>
-            <button class="btn btn-sm btn-ghost" id="btnModeBulk" onclick="setInputMode('bulk')" style="font-size:12px;padding:6px 10px">📋 Bulk</button>
+            <button class="btn btn-sm btn-ghost" id="btnModeManual" onclick="setInputMode('manual')" style="font-size:12px;padding:6px 10px;background:var(--brand);color:white;border-color:var(--brand)"><i class="fi fi-r-pen btn-icon"></i> Manual</button>
+            <button class="btn btn-sm btn-ghost" id="btnModeBulk" onclick="setInputMode('bulk')" style="font-size:12px;padding:6px 10px"><i class="fi fi-r-dots-horizontal btn-icon"></i> Bulk</button>
           </div>
         </div>
 
         <!-- Manual Form -->
         <div id="formManual">
           <div class="form-group">
-            <label class="form-label">📅 Tanggal Item</label>
+            <label class="form-label"><i class="fi fi-r-calendar filter-icon"></i> Tanggal Item</label>
             <input type="date" class="form-input" id="inItemDate" style="padding:8px 10px;font-size:13px">
             <div style="font-size:11px;color:var(--text3);margin-top:4px">Boleh dimajukan atau di-backdate, default hari ini</div>
           </div>
@@ -335,13 +336,13 @@
             <label class="form-label">Catatan (opsional)</label>
             <input type="text" class="form-input note-input" id="inNote" placeholder="cth: pedas level 2, tanpa bawang...">
           </div>
-          <button class="btn btn-primary" id="btnAddOrder" onclick="addOrder()">➕ Tambah Pesanan</button>
+          <button class="btn btn-primary" id="btnAddOrder" onclick="addOrder()"><i class="fi fi-r-plus btn-icon"></i> Tambah Pesanan</button>
         </div>
 
         <!-- Bulk Form -->
         <div id="formBulk" style="display:none">
           <div class="form-group">
-            <label class="form-label">📅 Tanggal Item</label>
+            <label class="form-label"><i class="fi fi-r-calendar filter-icon"></i> Tanggal Item</label>
             <input type="date" class="form-input" id="bulkDate" style="padding:8px 10px;font-size:13px">
             <div style="font-size:11px;color:var(--text3);margin-top:4px">Boleh dimajukan atau di-backdate, default hari ini</div>
           </div>
@@ -352,21 +353,21 @@
           </div>
           <div id="bulkPreview" style="display:none;margin-bottom:12px"></div>
           <div style="display:flex;gap:8px">
-            <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" onclick="previewBulk()">👁 Preview</button>
-            <button class="btn btn-primary" style="flex:1;justify-content:center" id="btnSubmitBulk" onclick="submitBulk()">📥 Masukkan Semua</button>
+            <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" onclick="previewBulk()"><i class="fi fi-r-eye btn-icon"></i> Preview</button>
+            <button class="btn btn-primary" style="flex:1;justify-content:center" id="btnSubmitBulk" onclick="submitBulk()"><i class="fi fi-r-cloud-download btn-icon"></i> Masukkan Semua</button>
           </div>
         </div>
       </div>
 
-      <div class="section-title">📋 Pesanan <span id="orderCount">0 item</span> <span id="todayDebug" style="font-size:10px;color:var(--text3);font-weight:400"></span></div>
+      <div class="section-title"><i class="fi fi-r-dots-horizontal section-icon"></i> Pesanan <span id="orderCount">0 item</span> <span id="todayDebug" style="font-size:10px;color:var(--text3);font-weight:400"></span></div>
       <!-- Filter Section -->
       <div class="filter-section">
-        <div class="filter-section-title">
-          🔍 Filter &amp; Cari
+        <div class="filter-section-title"><i class="fi fi-r-filter filter-icon"></i> 
+          <i class="fi fi-r-search filter-icon"></i> Filter &amp; Cari
           <span class="active-filter-badge" id="pesananFilterBadge" style="display:none">Difilter</span>
         </div>
         <div class="filter-row" style="margin-bottom:8px">
-          <input type="text" class="filter-input" id="filterBuyer" placeholder="🔍 Cari nama pembeli...">
+          <input type="text" class="filter-input" id="filterBuyer" placeholder="Cari nama pembeli...">
           <select class="form-select" style="width:auto;font-size:13px;padding:8px 10px;flex-shrink:0" id="filterStatus">
             <option value="">Semua</option>
             <option value="unpaid">Belum Bayar</option>
@@ -375,15 +376,15 @@
         </div>
         <div class="filter-row" style="margin-bottom:8px;gap:6px">
           <span style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;flex-shrink:0">Urutkan:</span>
-          <button class="sort-btn active" id="pesananSortBuyerBtn" onclick="setPesananSortField('buyer')" title="Urutkan nama pembeli">👤 Pembeli A↑Z</button>
-          <button class="sort-btn" id="pesananSortItemBtn" onclick="setPesananSortField('item')" title="Urutkan nama item">🍱 Item A↑Z</button>
+          <button class="sort-btn active" id="pesananSortBuyerBtn" onclick="setPesananSortField('buyer')" title="Urutkan nama pembeli"><i class="fi fi-r-user filter-icon"></i> Pembeli A↑Z</button>
+          <button class="sort-btn" id="pesananSortItemBtn" onclick="setPesananSortField('item')" title="Urutkan nama item"><i class="fi fi-r-package filter-icon"></i> Item A↑Z</button>
         </div>
         <div class="date-shortcut-row" style="margin-bottom:6px">
           <button class="date-shortcut active" id="pesananShortcutToday" onclick="setPesananDateFilter('today',this)">Hari Ini</button>
           <button class="date-shortcut" id="pesananShortcutYesterday" onclick="setPesananDateFilter('yesterday',this)">Kemarin</button>
           <button class="date-shortcut" id="pesananShortcutWeek" onclick="setPesananDateFilter('week',this)">7 Hari</button>
           <button class="date-shortcut" id="pesananShortcutAll" onclick="setPesananDateFilter('all',this)">Semua</button>
-          <button class="date-shortcut" id="pesananShortcutCustom" onclick="setPesananDateFilter('custom',this)">📅 Pilih</button>
+          <button class="date-shortcut" id="pesananShortcutCustom" onclick="setPesananDateFilter('custom',this)"><i class="fi fi-r-calendar filter-icon"></i> Pilih</button>
         </div>
         <div id="pesananCustomDateWrap" style="display:none">
           <div class="date-filter-bar" style="margin-bottom:0">
@@ -401,7 +402,7 @@
     <!-- TAB: DEPOSIT -->
     <div class="tab-panel" id="tab-deposit">
       <div class="card">
-        <div class="section-title">💰 Tambah Deposit</div>
+        <div class="section-title"><i class="fi fi-r-wallet section-icon"></i> Tambah Deposit</div>
         <div class="form-group">
           <label class="form-label">Nama Penyimpan</label>
           <input type="text" class="form-input" id="depName" placeholder="cth: Siti" autocomplete="off">
@@ -414,7 +415,7 @@
           <label class="form-label">Catatan</label>
           <input type="text" class="form-input note-input" id="depNote" placeholder="cth: titip buat besok">
         </div>
-        <button class="btn btn-primary" id="btnAddDeposit" onclick="addDeposit()">💰 Simpan Deposit</button>
+        <button class="btn btn-primary" id="btnAddDeposit" onclick="addDeposit()"><i class="fi fi-r-wallet btn-icon"></i> Simpan Deposit</button>
       </div>
 
       <!-- Ringkasan Deposit -->
@@ -433,7 +434,7 @@
         </div>
       </div>
 
-      <div class="section-title">💼 Daftar Deposit <span id="depCount"></span></div>
+      <div class="section-title"><i class="fi fi-r-folder section-icon"></i> Daftar Deposit <span id="depCount"></span></div>
       <div id="depositList"></div>
     </div>
 
@@ -444,7 +445,7 @@
           <button class="period-tab active" onclick="setPeriod('daily', this)">Harian</button>
           <button class="period-tab" onclick="setPeriod('weekly', this)">Mingguan</button>
           <button class="period-tab" onclick="setPeriod('monthly', this)">Bulanan</button>
-          <button class="period-tab" id="periodTabCustom" onclick="setPeriod('custom', this)">📅 Pilih</button>
+          <button class="period-tab" id="periodTabCustom" onclick="setPeriod('custom', this)"><i class="fi fi-r-calendar filter-icon"></i> Pilih</button>
         </div>
         <div id="summaryCustomDateWrap" style="display:none;margin-top:8px">
           <div class="summary-date-range">
@@ -463,7 +464,7 @@
       <!-- Filter Tanggal Tagihan -->
       <div class="tagihan-filter">
         <div class="filter-section-title" style="margin-bottom:10px">
-          📅 Filter Tanggal Tagihan
+          <i class="fi fi-r-calendar filter-icon"></i> Filter Tanggal Tagihan
           <span class="active-filter-badge" id="tagihanFilterBadge" style="display:none">Difilter</span>
         </div>
         <div class="date-shortcut-row" style="margin-bottom:8px">
@@ -471,7 +472,7 @@
           <button class="date-shortcut" id="tagihanShortcutYesterday" onclick="setTagihanDateFilter('yesterday',this)">Kemarin</button>
           <button class="date-shortcut" id="tagihanShortcutWeek" onclick="setTagihanDateFilter('week',this)">7 Hari</button>
           <button class="date-shortcut" id="tagihanShortcutAll" onclick="setTagihanDateFilter('all',this)">Semua</button>
-          <button class="date-shortcut" id="tagihanShortcutCustom" onclick="setTagihanDateFilter('custom',this)">📅 Pilih</button>
+          <button class="date-shortcut" id="tagihanShortcutCustom" onclick="setTagihanDateFilter('custom',this)"><i class="fi fi-r-calendar filter-icon"></i> Pilih</button>
         </div>
         <div id="tagihanCustomDateWrap" style="display:none">
           <div class="tagihan-filter-row">
@@ -484,7 +485,7 @@
       </div>
       <!-- FITUR BARU: REKAP PER ITEM -->
       <div class="card" style="margin-bottom:14px; background:var(--purple-light);">
-        <div class="section-title" style="margin-bottom:10px;">📦 Rekap Berdasarkan Item</div>
+        <div class="section-title" style="margin-bottom:10px;"><i class="fi fi-r-package section-icon"></i> Rekap Berdasarkan Item</div>
         <div style="font-size:11px; color:var(--text2); margin-bottom:8px;">Pilih menu untuk melihat siapa saja yang memesannya di periode ini:</div>
         <select class="form-select" id="tagihanItemSelect" onchange="showRekapItem()" style="font-weight:600;">
           <option value="">-- Pilih Item --</option>
@@ -494,9 +495,9 @@
       <!-- END FITUR BARU -->
       <div id="unpaidBanner"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <div class="section-title" style="margin-bottom:0">🧾 Pilih Pembeli</div>
+        <div class="section-title" style="margin-bottom:0"><i class="fi fi-r-receipt section-icon"></i> Pilih Pembeli</div>
         <div style="display:flex;gap:6px;align-items:center">
-          <input type="text" class="filter-input" id="filterTagihanBuyer" placeholder="🔍 Cari nama..." style="width:130px;font-size:12px;padding:7px 10px">
+          <input type="text" class="filter-input" id="filterTagihanBuyer" placeholder="Cari nama..." style="width:130px;font-size:12px;padding:7px 10px">
           <select id="tagihanSortField" onchange="onTagihanSortChange()" style="padding:7px 8px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-family:inherit;outline:none;color:var(--text);background:var(--surface);font-weight:700;cursor:pointer;max-width:90px">
             <option value="name">Nama</option>
             <option value="total">Total</option>
@@ -547,34 +548,34 @@
       </div>
 
       <div class="card utb-name-card" id="utbNamePrompt" style="display:none">
-        <div class="utb-name-icon">♨️</div>
+        <div class="utb-name-icon"><i class="fi fi-r-fire"></i></div>
         <div class="utb-name-title">Masukkan Nama Kamu</div>
         <div class="utb-name-sub">Nama ini akan dipakai untuk mencatat pesanan kamu di UTB</div>
         <div class="form-group" style="text-align:left">
           <input type="text" class="form-input" id="utbNameInput" placeholder="cth: Budi" autocomplete="off" onkeydown="if(event.key==='Enter') utbSetName()">
         </div>
-        <button class="btn btn-primary" onclick="utbSetName()">✅ Masuk</button>
+        <button class="btn btn-primary" onclick="utbSetName()"><i class="fi fi-r-check btn-icon"></i> Masuk</button>
       </div>
 
       <div id="utbMain" style="display:none">
         <div class="card utb-user-bar">
           <div class="utb-user-bar-name"><span>Nama Kamu</span><span id="utbCurrentName">-</span></div>
-          <button class="btn btn-sm btn-ghost" onclick="utbChangeName()">🔄 Ganti Nama</button>
+          <button class="btn btn-sm btn-ghost" onclick="utbChangeName()"><i class="fi fi-r-refresh-cw btn-icon"></i> Ganti Nama</button>
         </div>
         <!-- NEW CODE: Running Text Reminder -->
         <div class="running-text-container">
           <div class="running-text">
-            ⚠️ PERHATIAN: Setelah pilih item, jangan lupa klik tombol "✅ Order" di bagian bawah layar agar pesanan masuk ke admin! ⚠️
+            PERHATIAN: Setelah pilih item, jangan lupa klik tombol "<i class="fi fi-r-check"></i> Order" di bagian bawah layar agar pesanan masuk ke admin!
           </div>
         </div>
         <!-- END NEW CODE -->
-        <div class="utb-ttl-note">⏱️ Checked item akan terlepas dalam 5 menit jika tidak submit order</div>
-        <div class="section-title">🧃 Daftar UTB <span id="utbCount">0 item</span></div>
+        <div class="utb-ttl-note"><i class="fi fi-r-clock"></i> Checked item akan terlepas dalam 5 menit jika tidak submit order</div>
+        <div class="section-title"><i class="fi fi-r-cup-soda section-icon"></i> Daftar UTB <span id="utbCount">0 item</span></div>
         <div class="utb-list" id="utbList"></div>
       </div>
 
       <div class="utb-order-bar" id="utbOrderBar" style="display:none">
-        <button class="btn btn-primary w-full" onclick="openUtbConfirm()">✅ Order (<span id="utbSelectedCount">0</span> item · <span id="utbSelectedTotal">Rp 0</span>)</button>
+        <button class="btn btn-primary w-full" onclick="openUtbConfirm()"><i class="fi fi-r-check btn-icon"></i> Order (<span id="utbSelectedCount">0</span> item · <span id="utbSelectedTotal">Rp 0</span>)</button>
       </div>
     </div>
 
@@ -586,20 +587,20 @@
 
       <!-- Ringkasan -->
       <div class="card" id="myOrdersSummaryCard">
-        <div class="section-title" style="margin-bottom:2px" id="myOrdersTitle">📦 Pesananku</div>        
+        <div class="section-title" style="margin-bottom:2px" id="myOrdersTitle"><i class="fi fi-r-package section-icon"></i> Pesananku</div>        
       </div>
 
       <!-- Khusus admin: atur tanggal antrian mana yang boleh dilihat user biasa -->
       <div class="filter-section" id="myOrdersAdminManageWrap" style="display:none">
-        <div class="filter-section-title">⚙️ Atur Tampilan Untuk User (Berdasarkan Tanggal Antrian)</div>
+        <div class="filter-section-title"><i class="fi fi-r-filter filter-icon"></i> <i class="fi fi-r-settings filter-icon"></i> Atur Tampilan Untuk User (Berdasarkan Tanggal Antrian)</div>
         <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Nyalakan tanggal yang datanya boleh dilihat user biasa di tab Pesananku. Admin selalu bisa melihat semua data, apapun statusnya.</div>
         <div style="display:flex;gap:6px;margin-bottom:10px">
-          <button class="btn btn-sm btn-ghost" style="flex:1;justify-content:center;font-size:11px" onclick="setAllPesanankuVisibility(true)">✅ Tampilkan Semua</button>
-          <button class="btn btn-sm btn-ghost" style="flex:1;justify-content:center;font-size:11px" onclick="setAllPesanankuVisibility(false)">🚫 Sembunyikan Semua</button>
+          <button class="btn btn-sm btn-ghost" style="flex:1;justify-content:center;font-size:11px" onclick="setAllPesanankuVisibility(true)"><i class="fi fi-r-check btn-icon"></i> Tampilkan Semua</button>
+          <button class="btn btn-sm btn-ghost" style="flex:1;justify-content:center;font-size:11px" onclick="setAllPesanankuVisibility(false)"><i class="fi fi-r-eye-off btn-icon"></i> Sembunyikan Semua</button>
         </div>
         <div class="date-range-switch" id="pesanankuRangeSwitch">
-          <button type="button" class="sort-btn" data-range="7">🗓️ 7 hari terakhir</button>
-          <button type="button" class="sort-btn" data-range="all">📚 Semua tanggal</button>
+          <button type="button" class="sort-btn" data-range="7"><i class="fi fi-r-calendar filter-icon"></i> 7 hari terakhir</button>
+          <button type="button" class="sort-btn" data-range="all"><i class="fi fi-r-calendar filter-icon"></i> Semua tanggal</button>
         </div>
         <div id="myOrdersDateToggleList"></div>
         <div class="date-range-more" id="pesanankuRangeMore" style="display:none"></div>
@@ -607,26 +608,26 @@
 
       <!-- Pencarian berdasarkan nama -->
       <div class="filter-section" id="myOrdersAdminFilterWrap">
-        <div class="filter-section-title">🔍 Cari Pesanan</div>
+        <div class="filter-section-title"><i class="fi fi-r-filter filter-icon"></i> <i class="fi fi-r-search filter-icon"></i> Cari Pesanan</div>
         <div class="filter-row">
-          <input type="text" class="filter-input" id="filterMyOrdersBuyer" placeholder="🔍 Cari nama pemesan...">
+          <input type="text" class="filter-input" id="filterMyOrdersBuyer" placeholder="Cari nama pemesan...">
         </div>
       </div>
 
-      <div class="section-title">🧾 Riwayat Pesanan <span id="myOrdersCount">0 item</span></div>
+      <div class="section-title"><i class="fi fi-r-receipt section-icon"></i> Riwayat Pesanan <span id="myOrdersCount">0 item</span></div>
       <div class="orders-list" id="myOrdersList"></div>
     </div>
 
     <!-- TAB: REKAP UTB (khusus admin) — item yang sudah dipesan, per item + nama pembeli -->
     <div class="tab-panel" id="tab-rekaputb">
       <div class="card">
-        <div class="section-title" style="margin-bottom:4px">🗂️ Rekap UTB per Item</div>
+        <div class="section-title" style="margin-bottom:4px"><i class="fi fi-r-folder section-icon"></i> Rekap UTB per Item</div>
         <div style="font-size:12px;color:var(--text2);margin-bottom:12px" id="rekapUtbSummary"></div>
         <div class="filter-row" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           <input type="date" class="filter-input" id="rekapUtbDate" onchange="setRekapUtbDate(this.value)" style="flex:1;min-width:140px">
           <button class="btn btn-sm btn-ghost" onclick="shiftRekapUtbDate(0)">Hari ini</button>
           <button class="btn btn-sm btn-ghost" onclick="shiftRekapUtbDate(1)">Besok</button>
-          <button class="btn btn-sm btn-primary" onclick="copyRekapUtb()">📋 Salin</button>
+          <button class="btn btn-sm btn-primary" onclick="copyRekapUtb()"><i class="fi fi-r-copy btn-icon"></i> Salin</button>
         </div>
       </div>
       <div class="rekap-utb-grid" id="rekapUtbList"></div>
@@ -642,7 +643,7 @@
       <div id="qrisDisplay">
         <div class="qris-frame" id="qrisFrame" role="button" tabindex="0" aria-label="Perbesar QRIS" onclick="openQrisFullscreen()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" style="border-radius:var(--radius);overflow:hidden;cursor:pointer;border:1px solid var(--border)">
           <img id="qrisImg" src="" alt="QRIS" style="width:100%;display:block">
-          <div class="qris-tap-hint">👆 Ketuk untuk perbesar</div>
+          <div class="qris-tap-hint"><i class="fi fi-r-pointer btn-icon"></i> Ketuk untuk perbesar</div>
         </div>
       </div>
     </div>
@@ -651,8 +652,8 @@
     <div class="tab-panel" id="tab-invoice">
       <div class="card">
         <div class="inv-head">
-          <div class="section-title" style="margin:0">📄 Buat Invoice</div>
-          <button type="button" class="btn btn-sm btn-ghost" onclick="invoiceNew()">＋ Invoice Baru</button>
+          <div class="section-title" style="margin:0"><i class="fi fi-r-file-text section-icon"></i> Buat Invoice</div>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="invoiceNew()"><i class="fi fi-r-plus btn-icon"></i> Invoice Baru</button>
         </div>
         <div class="form-row inv-row">
           <div class="form-group">
@@ -667,7 +668,7 @@
       </div>
 
       <div class="card">
-        <div class="section-title">👤 Detail Pelanggan</div>
+        <div class="section-title"><i class="fi fi-r-user section-icon"></i> Detail Pelanggan</div>
         <div class="form-row inv-row">
           <div class="form-group">
             <label class="form-label" for="invName">Nama *</label>
@@ -689,7 +690,7 @@
       </div>
 
       <div class="card">
-        <div class="section-title">🛒 Detail Pesanan</div>
+        <div class="section-title"><i class="fi fi-r-shopping-cart section-icon"></i> Detail Pesanan</div>
         <div id="invItems"></div>
         <datalist id="invProducts"></datalist>
         <button type="button" class="btn btn-sm btn-ghost inv-add" onclick="invoiceAddItem()">＋ Tambah Item</button>
@@ -708,7 +709,7 @@
       </div>
 
       <div class="card">
-        <button type="button" class="btn btn-primary" id="invPdfBtn" onclick="invoiceDownload()">📄 Buat &amp; Download PDF</button>
+        <button type="button" class="btn btn-primary" id="invPdfBtn" onclick="invoiceDownload()"><i class="fi fi-r-file-text btn-icon"></i> Buat &amp; Download PDF</button>
         <div class="inv-result" id="invResult" style="display:none"></div>
         <div class="inv-note">QRIS di bagian bawah invoice otomatis berisi nominal total. Nomor invoice tetap sama bila PDF dibuat ulang untuk pelanggan yang sama.</div>
       </div>
@@ -725,9 +726,9 @@
       <div id="qrisOverlayNominal" style="color:white;font-size:22px;font-weight:800;margin-bottom:16px"></div>
       <div style="background:white;border-radius:16px;padding:16px;display:inline-block;width:100%;max-width:320px">
         <img id="qrisImgFull" src="" alt="QRIS" style="width:100%;border-radius:8px;display:block">
-        <div style="margin-top:10px;font-size:12px;color:#888;font-weight:600">Powered by JajanYuk 🍜</div>
+        <div style="margin-top:10px;font-size:12px;color:#888;font-weight:600">Powered by JajanYuk</div>
       </div>
-      <button onclick="closeQrisFullscreen()" style="display:block;margin:20px auto 0;background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);color:white;padding:12px 32px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">✕ Tutup</button>
+      <button onclick="closeQrisFullscreen()" style="display:block;margin:20px auto 0;background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);color:white;padding:12px 32px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif"><i class="fi fi-r-x btn-icon"></i> Tutup</button>
     </div>
   </div>
 
@@ -736,7 +737,7 @@
 <!-- ADMIN PIN MODAL -->
 <div id="adminModal">
   <div class="admin-modal-box">
-    <div class="admin-modal-icon" id="adminModalIcon">🔐</div>
+    <div class="admin-modal-icon" id="adminModalIcon"><i class="fi fi-r-lock"></i></div>
     <div class="admin-modal-title" id="adminModalTitle">Masuk sebagai Admin</div>
     <div class="admin-modal-sub" id="adminModalSub">Masukkan PIN untuk mengakses semua fitur</div>
     <div class="pin-dots" id="pinDots">
@@ -766,12 +767,12 @@
 <!-- UTB ORDER CONFIRM MODAL -->
 <div id="utbConfirmModal">
   <div class="utb-confirm-box">
-    <div class="utb-confirm-icon">♨️</div>
+    <div class="utb-confirm-icon"><i class="fi fi-r-fire"></i></div>
     <div class="utb-confirm-title">Konfirmasi Pesanan</div>
     <div class="utb-confirm-note" style="font-size:11px;font-weight:bold;">
       Untuk payment silahkan ke tab QRIS dan kirim bukti bayar ke grup whatsapp
     </div>
-    <div class="utb-confirm-buyer">👤 <span id="utbConfirmBuyerName">-</span></div>
+    <div class="utb-confirm-buyer"><i class="fi fi-r-user"></i> <span id="utbConfirmBuyerName">-</span></div>
     <div class="utb-confirm-list" id="utbConfirmList"></div>
     <div class="utb-confirm-total-row">
       <span>Total</span>
@@ -779,7 +780,7 @@
     </div>
     <div class="utb-confirm-actions">
       <button class="btn btn-ghost" onclick="closeUtbConfirm()" style="flex:1;justify-content:center">Batal</button>
-      <button class="btn btn-primary" id="utbConfirmBtn" onclick="submitUtbOrder()" style="flex:1;justify-content:center">✅ Kirim Pesanan</button>
+      <button class="btn btn-primary" id="utbConfirmBtn" onclick="submitUtbOrder()" style="flex:1;justify-content:center"><i class="fi fi-r-check btn-icon"></i> Kirim Pesanan</button>
     </div>
   </div>
 </div>
@@ -788,16 +789,16 @@
 <!-- PRODUCT DETAIL MODAL -->
 <div id="productDetailModal">
   <div class="product-detail-box">
-    <button class="product-detail-close" onclick="closeProductDetail()">✕</button>
+    <button class="product-detail-close" onclick="closeProductDetail()"><i class="fi fi-r-x"></i></button>
     <div class="product-detail-img-wrap" id="productDetailImgWrap"></div>
     <div class="product-detail-body">
       <div class="product-detail-name" id="productDetailName"></div>
       <div class="product-detail-price" id="productDetailPrice"></div>
-      <div class="product-detail-desc-label">📝 Deskripsi</div>
+      <div class="product-detail-desc-label"><i class="fi fi-r-edit-2 section-icon"></i> Deskripsi</div>
       <div class="product-detail-desc" id="productDetailDesc"></div>
       <div id="productDetailAdminActions" style="display:none;gap:8px;margin-top:18px">
-        <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="editProductFromDetail()">✏️ Edit</button>
-        <button class="btn btn-danger" style="flex:1;justify-content:center" onclick="deleteProductFromDetail()">🗑️ Hapus</button>
+        <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="editProductFromDetail()"><i class="fi fi-r-pen btn-icon"></i> Edit</button>
+        <button class="btn btn-danger" style="flex:1;justify-content:center" onclick="deleteProductFromDetail()"><i class="fi fi-r-trash btn-icon"></i> Hapus</button>
       </div>
     </div>
   </div>
@@ -807,17 +808,17 @@
 <div class="jy-modal" id="qrisInfoModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrisInfoTitle" aria-describedby="qrisInfoDesc">
   <div class="jy-modal-backdrop" data-jy-close></div>
   <div class="jy-modal-box">
-    <button type="button" class="jy-modal-x" data-jy-close aria-label="Tutup">✕</button>
-    <div class="jy-modal-icon">💳</div>
+    <button type="button" class="jy-modal-x" data-jy-close aria-label="Tutup"><i class="fi fi-r-x"></i></button>
+    <div class="jy-modal-icon"><i class="fi fi-r-credit-card"></i></div>
     <div class="jy-modal-title" id="qrisInfoTitle">Bayar pakai GoPay?</div>
     <div class="jy-modal-desc" id="qrisInfoDesc">
       Jika kamu membayar menggunakan <b>GoPay</b>, setelah bayar harap lakukan salah satu langkah berikut:
     </div>
     <ol class="jy-modal-steps">
-      <li><span>1</span><div>Klik tombol <b>“✅ Saya sudah bayar · Konfirmasi Pembayaran”</b>, <i>atau</i></div></li>
+      <li><span>1</span><div>Klik tombol <b>“<i class="fi fi-r-check"></i> Saya sudah bayar · Konfirmasi Pembayaran”</b>, <i>atau</i></div></li>
       <li><span>2</span><div>Kirim <b>bukti bayar</b> ke admin / grup WhatsApp.</div></li>
     </ol>
-    <button type="button" class="btn btn-primary jy-modal-ok" data-jy-close>Mengerti 👍</button>
+    <button type="button" class="btn btn-primary jy-modal-ok" data-jy-close>Mengerti <i class="fi fi-r-thumbs-up"></i></button>
   </div>
 </div>
 
