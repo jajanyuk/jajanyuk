@@ -1426,6 +1426,8 @@ body.dark-mode .qris-auto-main b, body.dark-mode .qris-auto-info { color: var(--
 .inv-check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; }
 .inv-check input { width: 18px; height: 18px; accent-color: var(--brand); }
 .inv-extra .form-input:disabled { opacity: 0.45; background: var(--surface2); }
+.inv-extra-discount { grid-column: 2; } /* tepat di bawah Ongkos kirim */
+.inv-total-row.inv-discount span:last-child { color: var(--green); font-weight: 600; }
 .inv-totals { border-top: 1px dashed var(--border); padding-top: 10px; }
 .inv-total-row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--text2); padding: 3px 0; font-variant-numeric: tabular-nums; }
 .inv-total-row.inv-grand { margin-top: 6px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--brand); color: #fff; font-size: 16px; font-weight: 800; }
@@ -1438,6 +1440,7 @@ body.dark-mode .qris-auto-main b, body.dark-mode .qris-auto-info { color: var(--
 @media (max-width: 420px) {
   .inv-row { flex-direction: column; gap: 0; }
   .inv-extras { grid-template-columns: 1fr; }
+  .inv-extra-discount { grid-column: auto; }
 }
 body.dark-mode .inv-total-row.inv-grand { color: var(--dk-bg) !important; }
 body.dark-mode .inv-item-no { color: var(--dk-yellow) !important; }

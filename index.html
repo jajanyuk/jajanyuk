@@ -6,7 +6,7 @@
 <title>JajanYuk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261201-2">
+<link rel="stylesheet" href="style.css?v=20261214-1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 </head>
 <body>
@@ -703,6 +703,10 @@
             <label class="inv-check"><input type="checkbox" id="invShippingOn"> Ongkos kirim</label>
             <input class="form-input" id="invShipping" inputmode="numeric" placeholder="0" disabled>
           </div>
+          <div class="inv-extra inv-extra-discount">
+            <label class="inv-check"><input type="checkbox" id="invDiscountOn"> Diskon</label>
+            <input class="form-input" id="invDiscount" inputmode="numeric" placeholder="0" aria-label="Nominal diskon (Rp)" disabled>
+          </div>
         </div>
         <div class="inv-totals" id="invTotals"></div>
       </div>
@@ -830,9 +834,9 @@
 <!-- VERSI DEPLOY: setiap deploy, naikkan angka ?v= pada style.css, script.js, dan ui-motion.js (samakan semuanya).
      Angka versi milik script.js dipakai fitur "update otomatis" untuk mendeteksi versi baru → user yang
      masih membuka versi lama akan melihat banner "Muat ulang" / dimuat ulang otomatis. -->
-<script type="module" src="script.js?v=20261201-2"></script>
+<script type="module" src="script.js?v=20261214-1"></script>
 <!-- Efek scroll (parallax, pinned, horizontal scroll) — terpisah dari logika app, ringan & opsional -->
-<script src="ui-motion.js?v=20261201-2" defer></script>
+<script src="ui-motion.js?v=20261214-1" defer></script>
 
 </body>
 </html>

@@ -1871,7 +1871,8 @@ window.copyRekapUtb = async function() {
   function blank() {
     const t = ymd(new Date());
     return { number: '', numberFor: '', invoiceDate: t, name: '', phone: '', address: '', orderDate: t,
-             items: [blankItem()], packingOn: false, packing: 0, shippingOn: false, shipping: 0 };
+             items: [blankItem()], packingOn: false, packing: 0, shippingOn: false, shipping: 0,
+             discountOn: false, discount: 0 };
   }
   function loadDraft() {
     try {
@@ -1897,7 +1898,9 @@ window.copyRekapUtb = async function() {
     const subtotal = st.items.reduce((t, i, k) => t + (String(i.name).trim() || num(i.price) ? lines[k] : 0), 0);
     const packing = st.packingOn ? num(st.packing) : 0;
     const shipping = st.shippingOn ? num(st.shipping) : 0;
-    return { lines, subtotal, packing, shipping, total: subtotal + packing + shipping };
+    const discount = st.discountOn ? num(st.discount) : 0;   // diskon nominal, mengurangi total
+    const gross = subtotal + packing + shipping;
+    return { lines, subtotal, packing, shipping, discount, gross, total: Math.max(0, gross - discount) };
   }
 
   // ---------- tampilan form ----------
@@ -1929,6 +1932,7 @@ window.copyRekapUtb = async function() {
       `<div class="inv-total-row"><span>Subtotal</span><span>${rp(t.subtotal)}</span></div>` +
       (st.packingOn ? `<div class="inv-total-row"><span>Ongkos Packing</span><span>${rp(t.packing)}</span></div>` : '') +
       (st.shippingOn ? `<div class="inv-total-row"><span>Ongkos Kirim</span><span>${rp(t.shipping)}</span></div>` : '') +
+      (st.discountOn ? `<div class="inv-total-row inv-discount"><span>Diskon</span><span>- ${rp(t.discount)}</span></div>` : '') +
       `<div class="inv-total-row inv-grand"><span>Total</span><span>${rp(t.total)}</span></div>`;
   }
   function renderAll() {
@@ -1944,15 +1948,18 @@ window.copyRekapUtb = async function() {
     if ($('invShippingOn')) $('invShippingOn').checked = !!st.shippingOn;
     set('invPacking', st.packing ? fmt(st.packing) : '');
     set('invShipping', st.shipping ? fmt(st.shipping) : '');
+    if ($('invDiscountOn')) $('invDiscountOn').checked = !!st.discountOn;
+    set('invDiscount', st.discount ? fmt(st.discount) : '');
     syncExtras();
     renderItems();
     renderTotals();
     renderResult();
   }
   function syncExtras() {
-    const p = $('invPacking'), s = $('invShipping');
+    const p = $('invPacking'), s = $('invShipping'), d = $('invDiscount');
     if (p) p.disabled = !st.packingOn;
     if (s) s.disabled = !st.shippingOn;
+    if (d) d.disabled = !st.discountOn;
   }
   function fillProducts() {
     const dl = $('invProducts');
@@ -2003,11 +2010,14 @@ window.copyRekapUtb = async function() {
     if (!tab) return;
     wired = true;
     const field = { invDate: 'invoiceDate', invName: 'name', invPhone: 'phone', invAddress: 'address', invOrderDate: 'orderDate' };
+    // Biaya tambahan / potongan opsional: id input -> field nominal, id checkbox -> [field aktif, id input]
+    const extraAmount = { invPacking: 'packing', invShipping: 'shipping', invDiscount: 'discount' };
+    const extraToggle = { invPackingOn: ['packingOn', 'invPacking'], invShippingOn: ['shippingOn', 'invShipping'], invDiscountOn: ['discountOn', 'invDiscount'] };
     tab.addEventListener('input', e => {
       const el = e.target;
       if (field[el.id]) { st[field[el.id]] = el.value; return changed(); }
-      if (el.id === 'invPacking' || el.id === 'invShipping') {
-        st[el.id === 'invPacking' ? 'packing' : 'shipping'] = Math.min(num(el.value), MAX_TOTAL);
+      if (extraAmount[el.id]) {
+        st[extraAmount[el.id]] = Math.min(num(el.value), MAX_TOTAL);
         return changed();
       }
       const row = el.closest('.inv-item');
@@ -2021,10 +2031,11 @@ window.copyRekapUtb = async function() {
     });
     tab.addEventListener('change', e => {
       const el = e.target;
-      if (el.id === 'invPackingOn' || el.id === 'invShippingOn') {
-        st[el.id === 'invPackingOn' ? 'packingOn' : 'shippingOn'] = el.checked;
+      if (extraToggle[el.id]) {
+        const [key, inputId] = extraToggle[el.id];
+        st[key] = el.checked;
         syncExtras();
-        if (el.checked) { const inp = $(el.id === 'invPackingOn' ? 'invPacking' : 'invShipping'); if (inp) inp.focus(); }
+        if (el.checked) { const inp = $(inputId); if (inp) inp.focus(); }
         return changed();
       }
       // Nama item dipilih dari daftar produk -> harga terisi otomatis (jika masih kosong)
@@ -2041,7 +2052,7 @@ window.copyRekapUtb = async function() {
     // Format angka ribuan saat selesai mengetik
     tab.addEventListener('focusout', e => {
       const el = e.target;
-      if (el.classList.contains('inv-f-price') || el.id === 'invPacking' || el.id === 'invShipping') el.value = num(el.value) ? fmt(num(el.value)) : '';
+      if (el.classList.contains('inv-f-price') || extraAmount[el.id]) el.value = num(el.value) ? fmt(num(el.value)) : '';
     });
     tab.addEventListener('focusin', e => { if (e.target.classList.contains('inv-f-name')) fillProducts(); });
     tab.addEventListener('click', e => {
@@ -2099,7 +2110,9 @@ window.copyRekapUtb = async function() {
     if (!items.length) return fail('Tambahkan minimal 1 item pesanan', document.querySelector('#invItems .inv-f-name'));
     if (st.packingOn && !num(st.packing)) return fail('Isi ongkos packing atau matikan pilihannya', $('invPacking'));
     if (st.shippingOn && !num(st.shipping)) return fail('Isi ongkos kirim atau matikan pilihannya', $('invShipping'));
+    if (st.discountOn && !num(st.discount)) return fail('Isi nominal diskon atau matikan pilihannya', $('invDiscount'));
     const t = totals();
+    if (t.discount >= t.gross) return fail('Diskon tidak boleh sama dengan atau melebihi ' + rp(t.gross), $('invDiscount'));
     if (t.total < 1) return fail('Total invoice masih Rp 0');
     if (t.total > MAX_TOTAL) return fail('Total terlalu besar (maks. ' + rp(MAX_TOTAL) + ')');
     return { items, ...t };
@@ -2263,13 +2276,14 @@ window.copyRekapUtb = async function() {
     const sums = [['Subtotal', v.subtotal]];
     if (st.packingOn) sums.push(['Ongkos Packing', v.packing]);
     if (st.shippingOn) sums.push(['Ongkos Kirim', v.shipping]);
+    if (st.discountOn) sums.push(['Diskon', v.discount, true]);
     const sumH = sums.length * 6.5 + 13;
     if (y + 4 + sumH > BOTTOM) { doc.addPage(); y = M; }
     y += 4;
     const sx = W - M - 85;
-    sums.forEach(([label, val]) => {
+    sums.forEach(([label, val, minus]) => {
       font('normal', 9.5); color(GRAY); doc.text(label, sx + 3, y + 4.5);
-      font('normal', 9.5); color(DARK); doc.text(rp(val), W - M - 3, y + 4.5, { align: 'right' });
+      font('normal', 9.5); color(DARK); doc.text((minus ? '- ' : '') + rp(val), W - M - 3, y + 4.5, { align: 'right' });
       y += 6.5;
     });
     y += 1;
