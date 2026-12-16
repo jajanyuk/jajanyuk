@@ -6,7 +6,7 @@
 <title>JajanYuk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261214-1">
+<link rel="stylesheet" href="style.css?v=20261216-1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 </head>
 <body>
@@ -713,8 +713,9 @@
 
       <div class="card">
         <button type="button" class="btn btn-primary" id="invPdfBtn" onclick="invoiceDownload()">📄 Buat &amp; Download PDF</button>
+        <button type="button" class="btn btn-ghost inv-receipt-btn" id="invReceiptBtn" onclick="invoiceReceipt()">🧾 Buat Kwitansi (Lunas)</button>
         <div class="inv-result" id="invResult" style="display:none"></div>
-        <div class="inv-note">QRIS di bagian bawah invoice otomatis berisi nominal total. Nomor invoice tetap sama bila PDF dibuat ulang untuk pelanggan yang sama.</div>
+        <div class="inv-note">QRIS di bagian bawah invoice otomatis berisi nominal total. Nomor invoice tetap sama bila PDF dibuat ulang untuk pelanggan yang sama. Kwitansi berisi cap LUNAS dan tanda tangan digital, nomornya mengikuti nomor invoice (KWT-…).</div>
       </div>
     </div>
 
@@ -834,9 +835,9 @@
 <!-- VERSI DEPLOY: setiap deploy, naikkan angka ?v= pada style.css, script.js, dan ui-motion.js (samakan semuanya).
      Angka versi milik script.js dipakai fitur "update otomatis" untuk mendeteksi versi baru → user yang
      masih membuka versi lama akan melihat banner "Muat ulang" / dimuat ulang otomatis. -->
-<script type="module" src="script.js?v=20261214-1"></script>
+<script type="module" src="script.js?v=20261216-1"></script>
 <!-- Efek scroll (parallax, pinned, horizontal scroll) — terpisah dari logika app, ringan & opsional -->
-<script src="ui-motion.js?v=20261214-1" defer></script>
+<script src="ui-motion.js?v=20261216-1" defer></script>
 
 </body>
 </html>

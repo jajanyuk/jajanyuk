@@ -1435,6 +1435,7 @@ body.dark-mode .qris-auto-main b, body.dark-mode .qris-auto-info { color: var(--
 .inv-result-title { font-size: 13.5px; color: var(--text); }
 .inv-result-warn { font-size: 12px; color: var(--text); margin-top: 6px; }
 .inv-result-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.inv-receipt-btn { width: 100%; justify-content: center; margin-top: 8px; }
 .inv-note { font-size: 12px; color: var(--text2); margin-top: 10px; line-height: 1.5; }
 .form-input.inv-invalid { border-color: var(--red) !important; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15); }
 @media (max-width: 420px) {

@@ -1985,7 +1985,7 @@ window.copyRekapUtb = async function() {
     const canShare = !!(navigator.canShare && (() => { try { return navigator.canShare({ files: [lastPdf.file] }); } catch (_) { return false; } })());
     box.style.display = '';
     box.innerHTML = `
-      <div class="inv-result-title">✅ Invoice <b>${esc(lastPdf.number)}</b> siap</div>
+      <div class="inv-result-title">✅ ${esc(lastPdf.kind)} <b>${esc(lastPdf.number)}</b> siap</div>
       ${lastPdf.warn ? `<div class="inv-result-warn">⚠️ ${esc(lastPdf.warn)}</div>` : ''}
       <div class="inv-result-actions">
         <button type="button" class="btn btn-sm btn-ghost" onclick="invoiceDownloadAgain()">⬇️ Download lagi</button>
@@ -2181,11 +2181,44 @@ window.copyRekapUtb = async function() {
     });
   }
 
-  function drawPdf(v, number, qr, logo) {
+  // Angka -> kata (Bahasa Indonesia) untuk baris "Terbilang" di kwitansi
+  const SATUAN = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+  function kata(n) {
+    if (n < 12) return SATUAN[n];
+    if (n < 20) return kata(n - 10) + ' belas';
+    if (n < 100) return kata(Math.floor(n / 10)) + ' puluh ' + kata(n % 10);
+    if (n < 200) return 'seratus ' + kata(n - 100);
+    if (n < 1000) return kata(Math.floor(n / 100)) + ' ratus ' + kata(n % 100);
+    if (n < 2000) return 'seribu ' + kata(n - 1000);
+    if (n < 1e6) return kata(Math.floor(n / 1000)) + ' ribu ' + kata(n % 1000);
+    if (n < 1e9) return kata(Math.floor(n / 1e6)) + ' juta ' + kata(n % 1e6);
+    return kata(Math.floor(n / 1e9)) + ' miliar ' + kata(n % 1e9);
+  }
+  const terbilang = n => { const s = kata(Math.round(n || 0)).replace(/\s+/g, ' ').trim() || 'nol'; return s.charAt(0).toUpperCase() + s.slice(1) + ' rupiah'; };
+
+  // Kode verifikasi kwitansi: 12 karakter dari SHA-256 (nomor|total|nama|tanggal bayar)
+  async function verifyCode(text) {
+    let hex = '';
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch (_) {
+      let h = 0x811c9dc5, h2 = 0x01000193;   // cadangan bila crypto.subtle tidak tersedia (bukan https)
+      for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0; h2 = Math.imul(h2 + text.charCodeAt(i), 2654435761) >>> 0; }
+      hex = h.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+    }
+    return hex.slice(0, 12).toUpperCase().match(/.{4}/g).join('-');
+  }
+
+  // opt (kwitansi): { receipt: true, ref: nomor invoice, paidDate: 'YYYY-MM-DD', signedAt: 'HH:mm', code }
+  function drawPdf(v, number, qr, logo, opt) {
+    opt = opt || {};
+    const R = !!opt.receipt;
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
     const W = 210, H = 297, M = 15, BOTTOM = H - 30;
     const BRAND = [212, 144, 10], DARK = [26, 21, 16], GRAY = [122, 110, 99], LINE = [232, 226, 218], SOFT = [250, 246, 238];
+    const STAMP = [200, 32, 48];
     const color = c => doc.setTextColor(c[0], c[1], c[2]);
     const font = (style, size) => { doc.setFont('helvetica', style); doc.setFontSize(size); };
     let y = M;
@@ -2207,12 +2240,13 @@ window.copyRekapUtb = async function() {
     doc.text(PROFILE.address, hx, y + 11.5);
     doc.text('WhatsApp : ' + PROFILE.wa, hx, y + 16);
     doc.text('Instagram : ' + PROFILE.ig, hx, y + 20.5);
-    font('bold', 24); color(BRAND); doc.text('INVOICE', W - M, y + 8, { align: 'right' });
+    font('bold', 24); color(BRAND); doc.text(R ? 'KWITANSI' : 'INVOICE', W - M, y + 8, { align: 'right' });
     font('normal', 9); color(GRAY);
-    doc.text('No. Invoice', W - M - 52, y + 15); doc.text('Tanggal', W - M - 52, y + 20.5);
+    const lx = W - M - (R ? 62 : 52);   // nomor kwitansi lebih panjang -> label digeser ke kiri
+    doc.text(R ? 'No. Kwitansi' : 'No. Invoice', lx, y + 15); doc.text(R ? 'Tgl. Bayar' : 'Tanggal', lx, y + 20.5);
     font('bold', 9); color(DARK);
     doc.text(number, W - M, y + 15, { align: 'right' });
-    doc.text(tgl(st.invoiceDate), W - M, y + 20.5, { align: 'right' });
+    doc.text(tgl(R ? opt.paidDate : st.invoiceDate), W - M, y + 20.5, { align: 'right' });
     y += 27;
     doc.setDrawColor(BRAND[0], BRAND[1], BRAND[2]); doc.setLineWidth(0.8); doc.line(M, y, W - M, y);
     y += 6;
@@ -2221,7 +2255,13 @@ window.copyRekapUtb = async function() {
     const valX = M + 40, valW = W - M - 4 - valX;
     font('normal', 10);
     const addr = doc.splitTextToSize(pdfText(st.address) || '-', valW);
-    const rows = [
+    const rows = R ? [
+      ['Telah terima dari', [pdfText(st.name) || '-'], true],
+      ['No. HP', [pdfText(st.phone) || '-']],
+      ['Uang sejumlah', [rp(v.total)], true],
+      ['Terbilang', doc.splitTextToSize(terbilang(v.total), valW)],
+      ['Untuk pembayaran', doc.splitTextToSize('Pesanan sesuai invoice ' + opt.ref + ' (tanggal pesanan ' + tgl(st.orderDate) + ')', valW)]
+    ] : [
       ['Nama', [pdfText(st.name) || '-'], true],
       ['No. HP', [pdfText(st.phone) || '-']],
       ['Alamat Pengiriman', addr],
@@ -2231,7 +2271,7 @@ window.copyRekapUtb = async function() {
     const boxH = 10 + rows.reduce((t, r) => t + r[1].length * LH + 1.5, 0);
     doc.setFillColor(SOFT[0], SOFT[1], SOFT[2]); doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.3);
     doc.roundedRect(M, y, W - 2 * M, boxH, 2, 2, 'FD');
-    font('bold', 8); color(BRAND); doc.text('DETAIL PELANGGAN', M + 4, y + 5.5);
+    font('bold', 8); color(BRAND); doc.text(R ? 'DETAIL PEMBAYARAN' : 'DETAIL PELANGGAN', M + 4, y + 5.5);
     let ry = y + 11;
     rows.forEach(([label, lines, bold]) => {
       font('normal', 9); color(GRAY); doc.text(label, M + 4, ry);
@@ -2289,10 +2329,38 @@ window.copyRekapUtb = async function() {
     y += 1;
     doc.setFillColor(BRAND[0], BRAND[1], BRAND[2]); doc.roundedRect(sx, y, 85, 10, 1.5, 1.5, 'F');
     font('bold', 11); doc.setTextColor(255, 255, 255);
-    doc.text('TOTAL', sx + 4, y + 6.7);
+    doc.text(R ? 'TOTAL DIBAYAR' : 'TOTAL', sx + 4, y + 6.7);
     doc.text(rp(v.total), W - M - 4, y + 6.7, { align: 'right' });
     y += 10 + 8;
 
+    if (R) {
+      // --- cap LUNAS (kiri) + tanda tangan digital JajanYuk (kanan) ---
+      const secH = 62;
+      if (y + secH > BOTTOM) { doc.addPage(); y = M; }
+      drawStamp(doc, M + 42, y + 27, opt.paidDate, STAMP);
+      const cx = W - M - 36;
+      font('normal', 9.5); color(DARK); doc.text('Hormat kami,', cx, y + 4, { align: 'center' });
+      drawSignature(doc, cx - 22, y + 19, BRAND);
+      doc.setDrawColor(DARK[0], DARK[1], DARK[2]); doc.setLineWidth(0.3); doc.line(cx - 30, y + 29, cx + 30, y + 29);
+      font('bold', 10); color(DARK); doc.text(PROFILE.name, cx, y + 34, { align: 'center' });
+      // label tanda digital
+      const by = y + 38, bwid = 70, bh = 22, bx0 = cx - bwid / 2;
+      doc.setDrawColor(BRAND[0], BRAND[1], BRAND[2]); doc.setFillColor(SOFT[0], SOFT[1], SOFT[2]); doc.setLineWidth(0.4);
+      doc.roundedRect(bx0, by, bwid, bh, 2, 2, 'FD');
+      let tx = bx0 + 3;
+      if (logo) {
+        doc.setFillColor(BRAND[0], BRAND[1], BRAND[2]); doc.roundedRect(bx0 + 2.5, by + 4, 14, 14, 2, 2, 'F');
+        let lw = 11, lh = 11 / logo.ratio; if (lh > 11) { lh = 11; lw = 11 * logo.ratio; }
+        doc.addImage(logo.data, 'PNG', bx0 + 2.5 + (14 - lw) / 2, by + 4 + (14 - lh) / 2, lw, lh);
+        tx = bx0 + 19.5;
+      }
+      font('bold', 7); color(BRAND); doc.text('DITANDATANGANI SECARA DIGITAL', tx, by + 5.5);
+      font('normal', 7.5); color(DARK);
+      doc.text('oleh ' + PROFILE.name, tx, by + 10);
+      doc.text(tgl(opt.paidDate) + ', ' + opt.signedAt, tx, by + 14);
+      font('bold', 7.5); doc.text('Kode: ' + opt.code, tx, by + 18.5);
+      y += secH + 4;
+    } else {
     // --- QRIS pembayaran ---
     const qrBoxH = qr ? 84 : 26;
     if (y + qrBoxH > BOTTOM) { doc.addPage(); y = M; }
@@ -2310,6 +2378,7 @@ window.copyRekapUtb = async function() {
       doc.text('Silakan hubungi WhatsApp ' + PROFILE.wa + ' untuk info pembayaran.', W / 2, y + 15, { align: 'center' });
     }
     y += qrBoxH + 7;
+    }
     if (y + 6 <= BOTTOM + 8) { font('italic', 9.5); color(GRAY); doc.text('Terima kasih telah berbelanja di ' + PROFILE.name + '!', W / 2, y, { align: 'center' }); }
 
     // --- tulisan transparan + nomor halaman di setiap halaman ---
@@ -2326,8 +2395,56 @@ window.copyRekapUtb = async function() {
       doc.text(number, M, H - 5);
       doc.text('Halaman ' + i + ' dari ' + pages, W - M, H - 5, { align: 'right' });
     }
-    doc.setProperties({ title: 'Invoice ' + number, subject: 'Invoice ' + PROFILE.name, author: PROFILE.name, creator: PROFILE.name });
+    const kind = R ? 'Kwitansi ' : 'Invoice ';
+    doc.setProperties({ title: kind + number, subject: kind + PROFILE.name, author: PROFILE.name, creator: PROFILE.name });
     return doc.output('blob');
+  }
+
+  // Titik (dx, dy) diputar berlawanan jarum jam sebesar a derajat (koordinat PDF: y ke bawah)
+  function rot(dx, dy, a) {
+    const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    return [dx * c + dy * s, -dx * s + dy * c];
+  }
+  function rotRect(doc, cx, cy, w, h, a) {
+    const pts = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(p => rot(p[0], p[1], a));
+    const segs = pts.slice(1).map((p, i) => [p[0] - pts[i][0], p[1] - pts[i][1]]);
+    doc.lines(segs, cx + pts[0][0], cy + pts[0][1], [1, 1], 'S', true);
+  }
+  function rotText(doc, str, cx, cy, baseline, a) {
+    const tw = doc.getTextWidth(str);
+    const p = rot(-tw / 2, baseline, a);
+    doc.text(str, cx + p[0], cy + p[1], { angle: a });
+  }
+  // Cap "LUNAS" miring, bingkai ganda, sedikit transparan seperti cap tinta
+  function drawStamp(doc, cx, cy, paidDate, C) {
+    const a = 12;
+    let faded = false;
+    try { doc.setGState(new doc.GState({ opacity: 0.85 })); faded = true; } catch (_) {}
+    doc.setDrawColor(C[0], C[1], C[2]); doc.setTextColor(C[0], C[1], C[2]);
+    doc.setLineWidth(1.2); rotRect(doc, cx, cy, 66, 30, a);
+    doc.setLineWidth(0.4); rotRect(doc, cx, cy, 61, 25, a);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(30); rotText(doc, 'LUNAS', cx, cy, 3, a);
+    doc.setFontSize(7.5);
+    rotText(doc, PROFILE.name.toUpperCase(), cx, cy, -7.5, a);
+    rotText(doc, 'PAID - ' + tgl(paidDate).toUpperCase(), cx, cy, 9.5, a);
+    if (faded) { try { doc.setGState(new doc.GState({ opacity: 1 })); } catch (_) {} }
+  }
+  // Goresan paraf JajanYuk (kurva bezier), titik awal (x, y)
+  function drawSignature(doc, x, y, C) {
+    doc.setDrawColor(C[0], C[1], C[2]); doc.setLineWidth(0.7);
+    doc.lines([
+      [2, -9, 7, -12, 6, -4],          // batang J naik
+      [-1, 6, -6, 9, -8, 5],           // lengkung bawah J
+      [-1.5, -3, 4, -4, 9, -3],        // ayunan ke kanan
+      [3, 1, 2, -5, 5, -5],            // lengkung a
+      [2, 0, 1, 4, 3, 4],
+      [2, 0, 3, -6, 6, -6],            // lengkung y
+      [2, 0, 1, 5, 3, 5],
+      [3, 0, 6, -5, 10, -4],           // ekor
+      [4, 1, 8, 2, 12, 1]
+    ], x, y, [1, 1], 'S', false);
+    doc.setLineWidth(0.45);
+    doc.lines([[10, -1.5, 26, -1, 40, -3]], x + 2, y + 4, [1, 1], 'S', false);   // garis bawah paraf
   }
 
   function saveBlob(blob, filename) {
@@ -2339,39 +2456,52 @@ window.copyRekapUtb = async function() {
   }
 
   let busy = false;
-  window.invoiceDownload = async function () {
+  // receipt=false -> invoice (dengan QRIS); receipt=true -> kwitansi LUNAS (cap + tanda tangan digital)
+  async function makePdf(receipt) {
     if (!isAdmin || !st || busy) return;
     const v = validate();
     if (!v) return;
     busy = true;
-    const btn = $('invPdfBtn');
+    const btn = $(receipt ? 'invReceiptBtn' : 'invPdfBtn');
     const label = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Membuat PDF...'; }
+    if (btn) { btn.disabled = true; btn.innerHTML = receipt ? '⏳ Membuat kwitansi...' : '⏳ Membuat PDF...'; }
     try {
       const [n] = await Promise.all([ensureNumber(), loadScript(JSPDF_URL)]);
-      let qr = null, qrWarn = '';
-      try {
-        if (!window.__qrisDyn || !window.__qrisDyn.dynamicQrFor) throw new Error('modul QRIS belum siap');
-        qr = await window.__qrisDyn.dynamicQrFor(v.total);
-      } catch (e) { qrWarn = 'QRIS tidak dicantumkan: ' + (e.message || e); }
+      let qr = null, qrWarn = '', opt = null, number = n.number;
+      if (receipt) {
+        // Nomor kwitansi mengikuti nomor invoice: INV-20261216-0930-001 -> KWT-20261216-0930-001
+        number = 'KWT-' + n.number.replace(/^INV-/, '');
+        const now = new Date();
+        const paidDate = ymd(now);
+        opt = { receipt: true, ref: n.number, paidDate, signedAt: pad(now.getHours()) + ':' + pad(now.getMinutes()),
+                code: await verifyCode([number, v.total, st.name.trim(), paidDate].join('|')) };
+      } else {
+        try {
+          if (!window.__qrisDyn || !window.__qrisDyn.dynamicQrFor) throw new Error('modul QRIS belum siap');
+          qr = await window.__qrisDyn.dynamicQrFor(v.total);
+        } catch (e) { qrWarn = 'QRIS tidak dicantumkan: ' + (e.message || e); }
+      }
       const logo = await loadLogo();
-      const blob = drawPdf(v, n.number, qr, logo);
-      const filename = n.number + ' ' + pdfText(st.name).replace(/[^A-Za-z0-9 _-]/g, '').trim().slice(0, 40) + '.pdf';
+      const blob = drawPdf(v, number, qr, logo, opt);
+      const filename = (number + ' ' + pdfText(st.name).replace(/[^A-Za-z0-9 _-]/g, '').trim().slice(0, 40)).trim() + '.pdf';
       dropResult();
-      lastPdf = { blob, url: URL.createObjectURL(blob), filename: filename.replace(/\s+\.pdf$/, '.pdf'), number: n.number,
-                  file: new File([blob], filename.replace(/\s+\.pdf$/, '.pdf'), { type: 'application/pdf' }),
+      lastPdf = { blob, url: URL.createObjectURL(blob), filename, number, kind: receipt ? 'Kwitansi' : 'Invoice',
+                  file: new File([blob], filename, { type: 'application/pdf' }),
                   warn: [n.warn, qrWarn].filter(Boolean).join(' ') };
       saveBlob(blob, lastPdf.filename);
       renderResult();
-      showToast(qr ? 'Invoice PDF berhasil dibuat' : 'PDF dibuat tanpa QRIS', qr ? '📄' : '⚠️');
+      if (receipt) showToast('Kwitansi LUNAS berhasil dibuat', '🧾');
+      else showToast(qr ? 'Invoice PDF berhasil dibuat' : 'PDF dibuat tanpa QRIS', qr ? '📄' : '⚠️');
     } catch (e) {
-      console.error('Buat invoice gagal:', e);
+      console.error('Buat PDF gagal:', e);
       showToast('Gagal membuat PDF: ' + (e.message || e), '❌');
     } finally {
       busy = false;
       if (btn) { btn.disabled = false; btn.innerHTML = label; }
     }
-  };
+  }
+  window.invoiceDownload = () => makePdf(false);
+  window.invoiceReceipt = () => makePdf(true);
   window.invoiceDownloadAgain = function () { if (lastPdf) saveBlob(lastPdf.blob, lastPdf.filename); };
   window.invoicePreview = function () {
     if (!lastPdf) return;
@@ -2381,7 +2511,7 @@ window.copyRekapUtb = async function() {
   window.invoiceShare = async function () {
     if (!lastPdf) return;
     try {
-      await navigator.share({ files: [lastPdf.file], title: 'Invoice ' + lastPdf.number, text: 'Invoice ' + lastPdf.number + ' - ' + PROFILE.name });
+      await navigator.share({ files: [lastPdf.file], title: lastPdf.kind + ' ' + lastPdf.number, text: lastPdf.kind + ' ' + lastPdf.number + ' - ' + PROFILE.name });
     } catch (e) {
       if (e && e.name === 'AbortError') return;
       showToast('Tidak bisa membagikan, file di-download saja', '⚠️');
@@ -2406,7 +2536,7 @@ window.copyRekapUtb = async function() {
     }
   };
 
-  window.__invoice = { totals: () => totals(), state: () => st, pdfText, validate: () => validate(), localNumber };
+  window.__invoice = { totals: () => totals(), state: () => st, pdfText, validate: () => validate(), localNumber, terbilang, verifyCode, drawPdf: (...a) => drawPdf(...a) };
 })();
 
 // ============================================================
