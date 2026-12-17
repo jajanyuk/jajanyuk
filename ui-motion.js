@@ -410,6 +410,141 @@
     new MutationObserver(checkQrisTab).observe(qrisTab, { attributes: true, attributeFilter: ['class'] });
   }
 
+  /* ------------------------------------------------------------
+     EFEK TEKAN: tombol mengecil saat ditekan & memantul balik saat dilepas.
+     Memakai properti `scale` (terpisah dari `transform`), jadi tidak bentrok
+     dengan transform yang sudah dipakai elemen. Ceklis/checkbox "pop" saat diubah.
+  ------------------------------------------------------------ */
+  var canScale = !reduced && !!(window.CSS && CSS.supports && CSS.supports('scale', '1')) && !!Element.prototype.animate;
+  var PRESS_SEL = 'button, .btn, [role="button"], .nav-btn, .nominal-chip, .pin-key, .date-shortcut, .sort-btn, .period-tab, .admin-badge';
+  var pressed = null, pressAnim = null, pressT = 0;
+
+  function curScale(el) {
+    var s = getComputedStyle(el).scale;
+    var n = parseFloat(s);
+    return (s && s !== 'none' && isFinite(n)) ? n : 1;
+  }
+  function pressDepth(el) {
+    // Tombol lebar cukup sedikit, tombol kecil lebih terasa
+    var w = el.offsetWidth;
+    return w > 260 ? 0.96 : w > 120 ? 0.94 : 0.9;
+  }
+  function pressStart(el) {
+    if (pressed) pressEnd();
+    pressed = el; pressT = Date.now();
+    pressAnim = el.animate([{ scale: curScale(el) }, { scale: pressDepth(el) }],
+      { duration: 110, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+  }
+  function pressEnd() {
+    var el = pressed, a = pressAnim;
+    if (!el) return;
+    pressed = null; pressAnim = null;
+    // Ketukan cepat tetap kelihatan mengecil dulu sebelum memantul
+    var wait = Math.max(0, 90 - (Date.now() - pressT));
+    setTimeout(function () {
+      var from = curScale(el);
+      if (a) a.cancel();
+      el.animate([{ scale: from }, { scale: 1.04, offset: 0.45 }, { scale: 1 }],
+        { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }, wait);
+  }
+  function popCheck(input) {
+    var vis = (input.parentNode && input.parentNode.querySelector('.custom-check')) ||
+              input.closest('.switch') ||
+              (input.offsetWidth ? input : input.closest('label'));
+    if (!vis) return;
+    getComputedStyle(vis).scale;                                   // terapkan gaya :checked dulu
+    if (vis.getAnimations && vis.getAnimations().length) return;   // sudah punya animasi centang sendiri
+    vis.animate([{ scale: 1 }, { scale: 0.8, offset: 0.3 }, { scale: 1.14, offset: 0.65 }, { scale: 1 }],
+      { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+
+  if (canScale) {
+    root.classList.add('jy-press');
+    doc.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      var el = e.target.closest && e.target.closest(PRESS_SEL);
+      if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+      pressStart(el);
+    }, { passive: true });
+    ['pointerup', 'pointercancel', 'dragstart'].forEach(function (t) {
+      doc.addEventListener(t, pressEnd, { passive: true });
+    });
+    // Enter / Spasi dari keyboard: tekan + pantul singkat
+    doc.addEventListener('click', function (e) {
+      if (e.detail !== 0) return;
+      var el = e.target.closest && e.target.closest(PRESS_SEL);
+      if (el && !el.disabled) { pressStart(el); setTimeout(pressEnd, 0); }
+    });
+    doc.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t && (t.type === 'checkbox' || t.type === 'radio')) popCheck(t);
+    });
+  }
+
+  /* ------------------------------------------------------------
+     PINDAH TAB: isi tab muncul bertahap, tumbuh dari tombol tab yang diklik.
+     Dianimasikan per bagian (anak panel), bukan panelnya, supaya elemen
+     position:fixed di dalam panel (modal) tidak ikut bergeser.
+  ------------------------------------------------------------ */
+  var lastTap = null, lastTapT = 0;
+  doc.addEventListener('pointerdown', function (e) {
+    lastTap = e.target.closest ? e.target.closest('button, a, [onclick], [role="button"]') : null;
+    lastTapT = Date.now();
+  }, { capture: true, passive: true });
+
+  function tabSource(panel) {
+    if (lastTap && Date.now() - lastTapT < 1500 && doc.contains(lastTap) && !panel.contains(lastTap)) return lastTap;
+    var name = panel.id.replace(/^tab-/, '');
+    return doc.querySelector('.nav-btn[onclick*="\'' + name + '\'"]');
+  }
+  function tabParts(panel) {
+    var kids = [].filter.call(panel.children, function (c) {
+      if (!c.offsetWidth && !c.offsetHeight) return false;
+      var p = getComputedStyle(c).position;
+      return p !== 'fixed' && p !== 'absolute';
+    });
+    // Panel berisi satu pembungkus saja -> pakai isinya agar tetap bertahap
+    if (kids.length === 1 && kids[0].children.length > 1) return tabParts(kids[0]);
+    return kids;
+  }
+  function animateTab(panel) {
+    var src = tabSource(panel);
+    var parts = tabParts(panel);
+    if (!parts.length) return;
+    var sr = src ? src.getBoundingClientRect() : null;
+    var sx = sr ? sr.left + sr.width / 2 : window.innerWidth / 2;
+    var sy = sr ? sr.top + sr.height / 2 : 0;
+    var vhNow = window.innerHeight, shown = 0;
+    parts.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top > vhNow + 40) return;                 // di luar layar: tidak perlu dianimasikan
+      var origin = Math.round(sx - r.left) + 'px ' + Math.round(sy - r.top) + 'px';
+      var i = Math.min(shown++, 6);
+      el.animate([
+        { opacity: 0, transform: 'scale(.88)', transformOrigin: origin },
+        { opacity: 1, transform: 'none', transformOrigin: origin }
+      ], { duration: 420, delay: i * 55, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    });
+  }
+
+  if (!reduced && Element.prototype.animate && 'MutationObserver' in window) {
+    root.classList.add('jy-tabfx');
+    var panelWas = new WeakMap();
+    var panels = doc.querySelectorAll('.tab-panel');
+    var tabMO = new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        var p = m.target, on = p.classList.contains('active');
+        if (on && !panelWas.get(p)) animateTab(p);
+        panelWas.set(p, on);
+      });
+    });
+    [].forEach.call(panels, function (p) {
+      panelWas.set(p, p.classList.contains('active'));
+      tabMO.observe(p, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
+
   root.classList.toggle('jy-motion', !reduced);
   checkQrisTab(); // bila aplikasi langsung terbuka di tab QRIS
   buildRail();

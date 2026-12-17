@@ -1795,3 +1795,19 @@ body.dark-mode .jy-modal-box { box-shadow: 0 24px 60px rgba(0,0,0,.6); border: 1
   content: ""; position: absolute; left: 50%; top: 50%;
   width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
 }
+
+/* ============================================================
+   EFEK TEKAN & PINDAH TAB (dijalankan ui-motion.js)
+   html.jy-press : tombol mengecil-memantul lewat properti `scale` dari JS,
+                   jadi efek :active lama (transform) dimatikan agar tidak dobel.
+   html.jy-tabfx : isi tab muncul bertahap dari tombol tab yang diklik (JS),
+                   jadi animasi panel lama dimatikan.
+============================================================ */
+html.jy-press .btn:active:not(:disabled),
+html.jy-press .nav-btn:active,
+html.jy-press .nominal-chip:active,
+html.jy-press .pin-key:active { transform: none; }
+html.jy-press :is(button, .btn, [role="button"], .nav-btn, .nominal-chip, .pin-key, .date-shortcut, .sort-btn, .period-tab, .admin-badge) {
+  -webkit-tap-highlight-color: transparent;
+}
+html.jy-tabfx .tab-panel.active { animation: none; opacity: 1; transform: none; }
