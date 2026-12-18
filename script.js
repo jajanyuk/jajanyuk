@@ -401,6 +401,11 @@ window.copyRekapUtb = async function() {
     jsQR: 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
     qrcode: 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'
   };
+  // Subresource Integrity: browser menolak file CDN yang isinya berubah (CDN dibobol / file ditukar)
+  const SRI = {
+    [LIBS.jsQR]: 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx',
+    [LIBS.qrcode]: 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k'
+  };
   const NAME_KEY = 'jajanyuk_qris_name';
   const PAYLOAD_KEY = 'jajanyuk_qris_payload';
   let staticPayload = null;     // isi QRIS statis (string EMV)
@@ -422,6 +427,7 @@ window.copyRekapUtb = async function() {
     if (!loaded[url]) {
       loaded[url] = new Promise((resolve, reject) => {
         const s = document.createElement('script');
+        if (SRI[url]) { s.integrity = SRI[url]; s.crossOrigin = 'anonymous'; }
         s.src = url; s.async = true;
         s.onload = resolve;
         s.onerror = () => { delete loaded[url]; reject(new Error('Gagal memuat ' + url)); };
@@ -1848,6 +1854,7 @@ window.copyRekapUtb = async function() {
   };
   const WATERMARK = 'JajanYuk by Sufi 2024';
   const JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  const JSPDF_SRI = 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk';
   const LOGO_URL = 'images/jajanyukLogo.png';
   const DRAFT_KEY = 'jajanyuk_invoice_draft';
   const LOCAL_SEQ_KEY = 'jajanyuk_invoice_local_seq';
@@ -2153,6 +2160,7 @@ window.copyRekapUtb = async function() {
     if (!loadedScripts[url]) {
       loadedScripts[url] = new Promise((resolve, reject) => {
         const s = document.createElement('script');
+        if (url === JSPDF_URL) { s.integrity = JSPDF_SRI; s.crossOrigin = 'anonymous'; }
         s.src = url; s.async = true;
         s.onload = resolve;
         s.onerror = () => { delete loadedScripts[url]; reject(new Error('Gagal memuat pembuat PDF, cek koneksi internet')); };
@@ -2537,6 +2545,32 @@ window.copyRekapUtb = async function() {
   };
 
   window.__invoice = { totals: () => totals(), state: () => st, pdfText, validate: () => validate(), localNumber, terbilang, verifyCode, drawPdf: (...a) => drawPdf(...a) };
+})();
+
+// ============================================================
+// NAMA & LOKASI UTB: karakter < > " ` \ ${ ditolak server (anti XSS). Dicek di sini sejak nama /
+// lokasi diisi, supaya pembeli langsung dapat pesan yang jelas, bukan "Gagal pilih item" saat memilih.
+// ============================================================
+(function () {
+  const BAD = /[<>"`\\]|\$\{/;
+  const MSG = 'tidak boleh berisi karakter < > " ` \\ atau ${';
+  const orig = window.utbSetName;
+  if (typeof orig !== 'function') return;
+  window.utbSetName = function () {
+    const el = document.getElementById('utbNameInput');
+    if (el && BAD.test(el.value)) { showToast('Nama ' + MSG, '⚠️'); el.focus(); return; }
+    // Lokasi ditanyakan lewat prompt() di dalam fungsi asli: ulangi pertanyaan bila isinya ditolak
+    const realPrompt = window.prompt;
+    window.prompt = function (msg, def) {
+      for (;;) {
+        const v = realPrompt.call(window, msg, def);
+        if (v === null || !BAD.test(v)) return v;
+        window.alert('Lokasi ' + MSG);
+      }
+    };
+    try { return orig.apply(this, arguments); }
+    finally { window.prompt = realPrompt; }
+  };
 })();
 
 // ============================================================
